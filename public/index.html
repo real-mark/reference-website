@@ -200,7 +200,7 @@ html[data-page-moving]{scroll-snap-type:none}
 #pattern-search-feedback{margin-block:0 6px;color:var(--mute);font-size:.87rem}
 #pattern-search-feedback:empty{margin:0}
 :root[data-theme=light] .hero::after{
-  background:linear-gradient(0deg,#19251bd4,transparent 66%),linear-gradient(90deg,#19251bc9,transparent 72%);
+  background:linear-gradient(0deg,var(--day-hero-bottom),transparent 66%),linear-gradient(90deg,var(--day-hero-start),transparent 72%);
 }
 /* Give non-hero sections a clear start, with footer utilities at the end. */
 .section-footer{margin-block-start:auto;padding:12px 0 0;text-align:start}
@@ -224,6 +224,15 @@ html[data-page-moving]{scroll-snap-type:none}
   .section .section-footer{margin-block-start:auto;padding-block-start:10px}
   .card-rail{scroll-snap-type:inline mandatory}
 }
+/* Shared field and focus tokens apply across hero and content surfaces. */
+:root{--field-surface:var(--panel);--field-ink:var(--fg);--field-muted:var(--mute);--field-edge:var(--line);--field-focus:var(--focus);--day-hero-bottom:#19251bd4;--day-hero-start:#19251bc9}
+.collection-search,.lead-field{background:var(--field-surface);color:var(--field-ink);border:1px solid var(--field-edge)}
+.collection-search svg,.collection-search input::placeholder,.lead-field input::placeholder{color:var(--field-muted);opacity:1}
+.collection-search input,.lead-field input{color:var(--field-ink);caret-color:var(--field-ink)}
+.collection-search:focus-within,.lead-field:has(input:focus-visible){outline:2px solid var(--field-focus);outline-offset:2px}
+.lead-field:has([aria-invalid=true]){border-color:var(--error-line)}
+:root[data-motion=reduced] *, :root[data-motion=reduced] *::before, :root[data-motion=reduced] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer onerror="leadCheckError()"></script></head>
 <body><main id="top">
 <section class="hero" aria-labelledby="title">
@@ -243,6 +252,7 @@ html[data-page-moving]{scroll-snap-type:none}
 </div></fieldset>
 <fieldset><legend data-text="motion">Motion</legend><div id="motion" class="theme-options motion-options">
 <label><input class="sr" type="radio" name="motion" value="system" checked><span data-text="system">Use device setting</span></label>
+<label><input class="sr" type="radio" name="motion" value="normal"><span data-text="normalMotion">Normal motion</span></label>
 <label><input class="sr" type="radio" name="motion" value="reduced"><span data-text="reduced">Reduce motion</span></label>
 </div></fieldset></section>
 <button id="menu-trigger" class="glass" data-open="drawer" data-text="menu">Menu</button></div></header>
@@ -258,7 +268,7 @@ html[data-page-moving]{scroll-snap-type:none}
 <div id="lead-result" hidden><p role="status" id="lead-status"></p><a href="REFERENCE.md" download data-text="leadDownload">Download checklist</a></div>
 </form></div><a class="browse-link" href="#patterns" data-label="browse" aria-label="Browse patterns"><span data-text="browseShort">Browse</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m-5-5 5 5 5-5"/></svg></a></div>
 </section>
-<section id="patterns" class="section"><h2 data-text="patterns">Design patterns</h2><p data-text="description">Evidence cards are in English.</p>
+<section id="patterns" class="section"><h2 data-text="patterns">Design patterns</h2><p data-text="description">Patterns are summarized in your language.</p>
 <form id="pattern-search-form" class="collection-search" role="search" aria-label="Search patterns">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
 <label class="sr" for="pattern-search" data-text="patternSearch">Search patterns</label><input id="pattern-search" type="search" placeholder="Search patterns" autocomplete="off" aria-controls="pattern-rail">
@@ -295,9 +305,9 @@ html[data-page-moving]{scroll-snap-type:none}
 <p>&copy; <span id="copyright-year"></span> <span data-text="brand">Website reference</span></p>
 </footer></section></main>
 <dialog id="drawer" aria-labelledby="drawer-title"><div class="dialog-head"><h2 id="drawer-title" data-text="menu">Menu</h2><form method="dialog"><button data-label="close" aria-label="Close">×</button></form></div><nav data-label="menu" aria-label="Menu"><a href="#patterns"><span data-text="patterns">Design patterns</span></a><a href="#reviews" data-text="reviews">Reviews</a></nav></dialog>
-<dialog id="pattern-detail" lang="en" aria-labelledby="pattern-detail-title"><div class="dialog-head"><h2 id="pattern-detail-title" dir="ltr"></h2><form method="dialog"><button aria-label="Close">&times;</button></form></div><div id="pattern-detail-body" dir="ltr"></div></dialog>
+<dialog id="pattern-detail" lang="en" aria-labelledby="pattern-detail-title"><div class="dialog-head"><h2 id="pattern-detail-title" dir="ltr"></h2><form method="dialog"><button data-label="close" aria-label="Close">&times;</button></form></div><div id="pattern-detail-body" dir="ltr"></div></dialog>
 <script>
-const copy={"en":{"brand":"Reference","language":"Language","settings":"Settings","menu":"Menu","title":"Patterns","intro":"Checklist","browse":"Browse patterns","patterns":"Design patterns","description":"Evidence cards are in English.","all":"All","navigation":"Navigation","accessibility":"Accessibility","commerce":"Commerce","appearance":"Appearance","hospitality":"Hospitality","theme":"Theme","dark":"Dark","light":"Light","motion":"Motion","system":"Use device setting","reduced":"Reduce motion","close":"Close","count":"{n} patterns","reviews":"Reviews","reviewNote":"Demo collection. These cards show what to collect and are not endorsements.","people":"People you may know","guests":"All the love","companies":"From companies","creatorTitle":"Creator or public figure","creatorNote":"Space for a confirmed quote and any partnership disclosure.","guestTitle":"Guest review","guestNote":"Space for approved feedback from a customer who used the service.","companyTitle":"Business partner","companyNote":"Space for a verified recommendation and permission to name the organization.","previous":"Previous","next":"Next","leadEmail":"Email address","leadPhone":"WhatsApp phone number","leadAction":"Get the checklist","leadNote":"Demo. Nothing sent.","leadDone":"Contact saved.","leadDownload":"Download checklist","patternPosition":"Pattern scroll position","reviewPosition":"Review scroll position","contactMethod":"Contact method","phoneChoice":"Phone","emailChoice":"Email","consentPhone":"WhatsApp me","consentEmail":"Email me","phoneError":"Include the country code, for example +256.","browseShort":"Browse","emailMode":"Use email","emailRequired":"Enter your email address.","emailError":"Enter a valid email address.","phoneRequired":"Enter your WhatsApp number.","consentRequired":"Check the box to agree to contact.","patternSearch":"Search patterns","patternSearchFallback":"Improve words for better results","footerLinks":"Site links","footerNotes":"Reference notes","footerTop":"Back to top"},"fr":{"brand":"Référentiel","language":"Langue","settings":"Réglages","menu":"Menu","title":"Modèles","intro":"Checklist","browse":"Voir les modèles","patterns":"Modèles de conception","description":"Les fiches de référence sont en anglais.","all":"Tout","navigation":"Navigation","accessibility":"Accessibilité","commerce":"Commerce","appearance":"Apparence","hospitality":"Hôtellerie et restauration","theme":"Thème","dark":"Sombre","light":"Clair","motion":"Animations","system":"Selon l’appareil","reduced":"Réduire les animations","close":"Fermer","count":"{n} modèles","reviews":"Avis","reviewNote":"Exemples de présentation. Ces fiches ne sont pas des recommandations.","people":"Personnalités","guests":"Avis des clients","companies":"Entreprises","creatorTitle":"Créateur ou personnalité","creatorNote":"Emplacement pour une citation approuvée et la mention du partenariat.","guestTitle":"Avis d’un client","guestNote":"Emplacement pour un témoignage client approuvé.","companyTitle":"Partenaire professionnel","companyNote":"Emplacement pour une recommandation vérifiée avec autorisation de citer l’organisation.","previous":"Précédent","next":"Suivant","leadEmail":"Adresse e-mail","leadPhone":"Numéro WhatsApp","leadAction":"Obtenir la liste","leadNote":"Démo. Aucun envoi.","leadDone":"Contact saved.","leadDownload":"Télécharger la liste","patternPosition":"Position dans les modèles","reviewPosition":"Position dans les avis","contactMethod":"Moyen de contact","phoneChoice":"Téléphone","emailChoice":"E-mail","consentPhone":"Via WhatsApp","consentEmail":"Par e-mail","phoneError":"Ajoutez l’indicatif du pays, par exemple +256.","browseShort":"Parcourir","emailMode":"Utiliser l’e-mail","emailRequired":"Saisissez votre adresse e-mail.","emailError":"Saisissez une adresse e-mail valide.","phoneRequired":"Saisissez votre numéro WhatsApp.","consentRequired":"Cochez la case pour accepter d’être contacté.","patternSearch":"Rechercher des mod?les","patternSearchFallback":"Pr?cisez les mots pour de meilleurs r?sultats","footerLinks":"Liens du site","footerNotes":"Notes de r?f?rence","footerTop":"Retour en haut"},"es":{"brand":"Referencia","language":"Idioma","settings":"Ajustes","menu":"Menú","title":"Patrones","intro":"Checklist","browse":"Ver patrones","patterns":"Patrones de diseño","description":"Las fichas están en inglés.","all":"Todos","navigation":"Navegación","accessibility":"Accesibilidad","commerce":"Comercio","appearance":"Apariencia","hospitality":"Hostelería","theme":"Tema","dark":"Oscuro","light":"Claro","motion":"Movimiento","system":"Según el dispositivo","reduced":"Reducir movimiento","close":"Cerrar","count":"{n} patrones","reviews":"Reseñas","reviewNote":"Ejemplos de presentación. Estas tarjetas no son recomendaciones.","people":"Personas conocidas","guests":"Opiniones de clientes","companies":"Empresas","creatorTitle":"Creador o figura pública","creatorNote":"Espacio para una cita aprobada y la divulgación de la colaboración.","guestTitle":"Reseña de un cliente","guestNote":"Espacio para una opinión de cliente aprobada.","companyTitle":"Socio comercial","companyNote":"Espacio para una recomendación verificada y permiso para nombrar a la organización.","previous":"Anterior","next":"Siguiente","leadEmail":"Correo electrónico","leadPhone":"Número de WhatsApp","leadAction":"Obtener la lista","leadNote":"Demo. Nada enviado.","leadDone":"Contact saved.","leadDownload":"Descargar la lista","patternPosition":"Posición en patrones","reviewPosition":"Posición en reseñas","contactMethod":"Método de contacto","phoneChoice":"Teléfono","emailChoice":"Correo","consentPhone":"Por WhatsApp","consentEmail":"Por correo","phoneError":"Incluye el código de país, por ejemplo +256.","browseShort":"Explorar","emailMode":"Usar correo","emailRequired":"Introduce tu correo electrónico.","emailError":"Introduce un correo electrónico válido.","phoneRequired":"Introduce tu número de WhatsApp.","consentRequired":"Marca la casilla para aceptar el contacto.","patternSearch":"Buscar patrones","patternSearchFallback":"Ajusta las palabras para obtener mejores resultados","footerLinks":"Enlaces del sitio","footerNotes":"Notas de referencia","footerTop":"Volver arriba"},"sw":{"brand":"Marejeo","language":"Lugha","settings":"Mipangilio","menu":"Menyu","title":"Miundo","intro":"Orodha","browse":"Vinjari miundo","patterns":"Miundo ya tovuti","description":"Kadi za marejeo ziko kwa Kiingereza.","all":"Zote","navigation":"Urambazaji","accessibility":"Ufikivu","commerce":"Biashara","appearance":"Mwonekano","hospitality":"Ukarimu","theme":"Mandhari","dark":"Nyeusi","light":"Nyepesi","motion":"Uhuishaji","system":"Fuata mipangilio ya kifaa","reduced":"Punguza uhuishaji","close":"Funga","count":"Miundo {n}","reviews":"Maoni","reviewNote":"Huu ni mfano wa mpangilio, si mapendekezo halisi.","people":"Watu unaoweza kuwajua","guests":"Maoni ya wateja","companies":"Kampuni","creatorTitle":"Mbunifu au mtu maarufu","creatorNote":"Nafasi ya nukuu iliyoidhinishwa na taarifa ya ushirikiano.","guestTitle":"Maoni ya mteja","guestNote":"Nafasi ya maoni ya mteja yaliyoidhinishwa.","companyTitle":"Mshirika wa biashara","companyNote":"Nafasi ya pendekezo lililothibitishwa na ruhusa ya kutaja shirika.","previous":"Iliyotangulia","next":"Inayofuata","leadEmail":"Anwani ya barua pepe","leadPhone":"Nambari ya WhatsApp","leadAction":"Pata orodha","leadNote":"Onyesho. Hakuna kilichotumwa.","leadDone":"Contact saved.","leadDownload":"Pakua orodha","patternPosition":"Nafasi katika miundo","reviewPosition":"Nafasi katika maoni","contactMethod":"Njia ya mawasiliano","phoneChoice":"Simu","emailChoice":"Barua pepe","consentPhone":"Kwa WhatsApp","consentEmail":"Kwa barua pepe","phoneError":"Jumuisha msimbo wa nchi, kwa mfano +256.","browseShort":"Vinjari","emailMode":"Tumia barua pepe","emailRequired":"Weka anwani yako ya barua pepe.","emailError":"Weka anwani halali ya barua pepe.","phoneRequired":"Weka nambari yako ya WhatsApp.","consentRequired":"Weka tiki ili kukubali kuwasiliana nasi.","patternSearch":"Tafuta mifumo","patternSearchFallback":"Boresha maneno ili kupata matokeo bora","footerLinks":"Viungo vya tovuti","footerNotes":"Maelezo ya marejeo","footerTop":"Rudi juu"},"ar":{"brand":"المرجع","language":"اللغة","settings":"الإعدادات","menu":"القائمة","title":"الأنماط","intro":"القائمة","browse":"تصفّح الأنماط","patterns":"أنماط التصميم","description":"بطاقات الأدلة باللغة الإنجليزية.","all":"الكل","navigation":"التنقّل","accessibility":"إمكانية الوصول","commerce":"التجارة","appearance":"المظهر","hospitality":"الضيافة","theme":"المظهر","dark":"داكن","light":"فاتح","motion":"الحركة","system":"استخدام إعداد الجهاز","reduced":"تقليل الحركة","close":"إغلاق","count":"عدد الأنماط: {n}","reviews":"المراجعات","reviewNote":"هذه أمثلة للتنسيق وليست توصيات حقيقية.","people":"أشخاص قد تعرفهم","guests":"آراء العملاء","companies":"من الشركات","creatorTitle":"صانع محتوى أو شخصية عامة","creatorNote":"مساحة لاقتباس معتمد والإفصاح عن الشراكة.","guestTitle":"رأي عميل","guestNote":"مساحة لرأي معتمد من عميل استخدم الخدمة.","companyTitle":"شريك أعمال","companyNote":"مساحة لتوصية موثقة مع إذن بذكر اسم المؤسسة.","previous":"السابق","next":"التالي","leadEmail":"البريد الإلكتروني","leadPhone":"رقم هاتف واتساب","leadAction":"احصل على القائمة","leadNote":"عرض تجريبي. لا إرسال.","leadDone":"Contact saved.","leadDownload":"تنزيل القائمة","patternPosition":"موضع عرض الأنماط","reviewPosition":"موضع عرض المراجعات","contactMethod":"طريقة التواصل","phoneChoice":"هاتف","emailChoice":"بريد","consentPhone":"تواصل عبر واتساب","consentEmail":"تواصل بالبريد","phoneError":"أضف رمز الدولة، مثل ‎+256.","browseShort":"تصفّح","emailMode":"استخدام البريد الإلكتروني","emailRequired":"أدخل بريدك الإلكتروني.","emailError":"أدخل بريدًا إلكترونيًا صالحًا.","phoneRequired":"أدخل رقم واتساب.","consentRequired":"حدّد المربع للموافقة على التواصل معك.","patternSearch":"???? ?? ?????","patternSearchFallback":"???? ????? ????? ?????? ??? ????? ????","footerLinks":"????? ??????","footerNotes":"??????? ??????","footerTop":"?????? ??? ??????"},"zh-Hans":{"brand":"参考","language":"语言","settings":"设置","menu":"菜单","title":"模式","intro":"清单","browse":"浏览模式","patterns":"设计模式","description":"证据卡片以英文提供。","all":"全部","navigation":"导航","accessibility":"无障碍","commerce":"商务","appearance":"外观","hospitality":"餐饮与住宿","theme":"主题","dark":"深色","light":"浅色","motion":"动效","system":"使用设备设置","reduced":"减少动效","close":"关闭","count":"{n} 种模式","reviews":"评价","reviewNote":"这些卡片仅用于展示版式，不是实际推荐。","people":"你可能认识的人","guests":"顾客好评","companies":"企业评价","creatorTitle":"创作者或公众人物","creatorNote":"在此放置经确认的引语和合作关系说明。","guestTitle":"顾客评价","guestNote":"在此放置经授权的顾客反馈。","companyTitle":"商业伙伴","companyNote":"在此放置经核实的推荐，并确认可公开组织名称。","previous":"上一项","next":"下一项","leadEmail":"电子邮箱","leadPhone":"WhatsApp 手机号码","leadAction":"获取清单","leadNote":"演示，不发送。","leadDone":"Contact saved.","leadDownload":"下载清单","patternPosition":"设计模式滚动位置","reviewPosition":"评价滚动位置","contactMethod":"联系方式","phoneChoice":"手机","emailChoice":"邮箱","consentPhone":"通过 WhatsApp 联系我","consentEmail":"给我发邮件","phoneError":"请加上国家代码，例如 +256。","browseShort":"浏览","emailMode":"使用电子邮箱","emailRequired":"请输入电子邮箱。","emailError":"请输入有效的电子邮箱。","phoneRequired":"请输入 WhatsApp 号码。","consentRequired":"请勾选方框以同意联系。","patternSearch":"??????","patternSearchFallback":"?????????????","footerLinks":"????","footerNotes":"????","footerTop":"????"}};
+const copy={"en":{"brand":"Reference","language":"Language","settings":"Settings","menu":"Menu","title":"Patterns","intro":"Checklist","browse":"Browse patterns","patterns":"Design patterns","description":"Patterns are summarized in your language.","all":"All","navigation":"Navigation","accessibility":"Accessibility","commerce":"Commerce","appearance":"Appearance","hospitality":"Hospitality","theme":"Theme","dark":"Dark","light":"Light","motion":"Motion","system":"Use device setting","reduced":"Reduce motion","close":"Close","count":"{n} patterns","reviews":"Reviews","reviewNote":"Demo collection. These cards show what to collect and are not endorsements.","people":"People you may know","guests":"All the love","companies":"From companies","creatorTitle":"Creator or public figure","creatorNote":"Space for a confirmed quote and any partnership disclosure.","guestTitle":"Guest review","guestNote":"Space for approved feedback from a customer who used the service.","companyTitle":"Business partner","companyNote":"Space for a verified recommendation and permission to name the organization.","previous":"Previous","next":"Next","leadEmail":"Email address","leadPhone":"WhatsApp phone number","leadAction":"Get the checklist","leadNote":"Demo. Nothing sent.","leadDone":"Contact saved.","leadDownload":"Download checklist","patternPosition":"Pattern scroll position","reviewPosition":"Review scroll position","contactMethod":"Contact method","phoneChoice":"Phone","emailChoice":"Email","consentPhone":"WhatsApp me","consentEmail":"Email me","phoneError":"Include the country code, for example +256.","browseShort":"Browse","emailMode":"Use email","emailRequired":"Enter your email address.","emailError":"Enter a valid email address.","phoneRequired":"Enter your WhatsApp number.","consentRequired":"Check the box to agree to contact.","patternSearch":"Search patterns","patternSearchFallback":"Improve words for better results","footerLinks":"Site links","footerNotes":"Reference notes","footerTop":"Back to top","evidenceAction":"Acceptance and evidence","sourceLink":"Original reference","patternCore":"core","patternOptional":"optional","checkPassed":"Spam check passed. Tap the arrow to send.","checkFailed":"Spam check could not finish. Tap the arrow to retry.","checking":"Checking for spam?","sending":"Sending?","contactSaved":"Contact saved.","sendFailed":"Could not send. Please try again.","normalMotion":"Normal motion"},"fr":{"brand":"Référentiel","language":"Langue","settings":"Réglages","menu":"Menu","title":"Modèles","intro":"Checklist","browse":"Voir les modèles","patterns":"Modèles de conception","description":"Les mod?les sont r?sum?s dans votre langue.","all":"Tout","navigation":"Navigation","accessibility":"Accessibilité","commerce":"Commerce","appearance":"Apparence","hospitality":"Hôtellerie et restauration","theme":"Thème","dark":"Sombre","light":"Clair","motion":"Animations","system":"Selon l’appareil","reduced":"Réduire les animations","close":"Fermer","count":"{n} modèles","reviews":"Avis","reviewNote":"Exemples de présentation. Ces fiches ne sont pas des recommandations.","people":"Personnalités","guests":"Avis des clients","companies":"Entreprises","creatorTitle":"Créateur ou personnalité","creatorNote":"Emplacement pour une citation approuvée et la mention du partenariat.","guestTitle":"Avis d’un client","guestNote":"Emplacement pour un témoignage client approuvé.","companyTitle":"Partenaire professionnel","companyNote":"Emplacement pour une recommandation vérifiée avec autorisation de citer l’organisation.","previous":"Précédent","next":"Suivant","leadEmail":"Adresse e-mail","leadPhone":"Numéro WhatsApp","leadAction":"Obtenir la liste","leadNote":"Démo. Aucun envoi.","leadDone":"Contact saved.","leadDownload":"Télécharger la liste","patternPosition":"Position dans les modèles","reviewPosition":"Position dans les avis","contactMethod":"Moyen de contact","phoneChoice":"Téléphone","emailChoice":"E-mail","consentPhone":"Via WhatsApp","consentEmail":"Par e-mail","phoneError":"Ajoutez l’indicatif du pays, par exemple +256.","browseShort":"Parcourir","emailMode":"Utiliser l’e-mail","emailRequired":"Saisissez votre adresse e-mail.","emailError":"Saisissez une adresse e-mail valide.","phoneRequired":"Saisissez votre numéro WhatsApp.","consentRequired":"Cochez la case pour accepter d’être contacté.","patternSearch":"Rechercher des mod?les","patternSearchFallback":"Pr?cisez les mots pour de meilleurs r?sultats","footerLinks":"Liens du site","footerNotes":"Notes de r?f?rence","footerTop":"Retour en haut","evidenceAction":"Crit?res et preuves","sourceLink":"R?f?rence originale","patternCore":"essentiel","patternOptional":"facultatif","checkPassed":"V?rification r?ussie. Touchez la fl?che pour envoyer.","checkFailed":"La v?rification a ?chou?. Touchez la fl?che pour r?essayer.","checking":"V?rification en cours?","sending":"Envoi?","contactSaved":"Coordonn?es enregistr?es.","sendFailed":"?chec de l?envoi. R?essayez.","normalMotion":"Animations normales"},"es":{"brand":"Referencia","language":"Idioma","settings":"Ajustes","menu":"Menú","title":"Patrones","intro":"Checklist","browse":"Ver patrones","patterns":"Patrones de diseño","description":"Los patrones se resumen en tu idioma.","all":"Todos","navigation":"Navegación","accessibility":"Accesibilidad","commerce":"Comercio","appearance":"Apariencia","hospitality":"Hostelería","theme":"Tema","dark":"Oscuro","light":"Claro","motion":"Movimiento","system":"Según el dispositivo","reduced":"Reducir movimiento","close":"Cerrar","count":"{n} patrones","reviews":"Reseñas","reviewNote":"Ejemplos de presentación. Estas tarjetas no son recomendaciones.","people":"Personas conocidas","guests":"Opiniones de clientes","companies":"Empresas","creatorTitle":"Creador o figura pública","creatorNote":"Espacio para una cita aprobada y la divulgación de la colaboración.","guestTitle":"Reseña de un cliente","guestNote":"Espacio para una opinión de cliente aprobada.","companyTitle":"Socio comercial","companyNote":"Espacio para una recomendación verificada y permiso para nombrar a la organización.","previous":"Anterior","next":"Siguiente","leadEmail":"Correo electrónico","leadPhone":"Número de WhatsApp","leadAction":"Obtener la lista","leadNote":"Demo. Nada enviado.","leadDone":"Contact saved.","leadDownload":"Descargar la lista","patternPosition":"Posición en patrones","reviewPosition":"Posición en reseñas","contactMethod":"Método de contacto","phoneChoice":"Teléfono","emailChoice":"Correo","consentPhone":"Por WhatsApp","consentEmail":"Por correo","phoneError":"Incluye el código de país, por ejemplo +256.","browseShort":"Explorar","emailMode":"Usar correo","emailRequired":"Introduce tu correo electrónico.","emailError":"Introduce un correo electrónico válido.","phoneRequired":"Introduce tu número de WhatsApp.","consentRequired":"Marca la casilla para aceptar el contacto.","patternSearch":"Buscar patrones","patternSearchFallback":"Ajusta las palabras para obtener mejores resultados","footerLinks":"Enlaces del sitio","footerNotes":"Notas de referencia","footerTop":"Volver arriba","evidenceAction":"Criterios y pruebas","sourceLink":"Referencia original","patternCore":"esencial","patternOptional":"opcional","checkPassed":"Verificaci?n completada. Pulsa la flecha para enviar.","checkFailed":"No se complet? la verificaci?n. Pulsa la flecha para reintentar.","checking":"Verificando?","sending":"Enviando?","contactSaved":"Contacto guardado.","sendFailed":"No se pudo enviar. Int?ntalo de nuevo.","normalMotion":"Movimiento normal"},"sw":{"brand":"Marejeo","language":"Lugha","settings":"Mipangilio","menu":"Menyu","title":"Miundo","intro":"Orodha","browse":"Vinjari miundo","patterns":"Miundo ya tovuti","description":"Mifumo imefupishwa kwa lugha yako.","all":"Zote","navigation":"Urambazaji","accessibility":"Ufikivu","commerce":"Biashara","appearance":"Mwonekano","hospitality":"Ukarimu","theme":"Mandhari","dark":"Nyeusi","light":"Nyepesi","motion":"Uhuishaji","system":"Fuata mipangilio ya kifaa","reduced":"Punguza uhuishaji","close":"Funga","count":"Miundo {n}","reviews":"Maoni","reviewNote":"Huu ni mfano wa mpangilio, si mapendekezo halisi.","people":"Watu unaoweza kuwajua","guests":"Maoni ya wateja","companies":"Kampuni","creatorTitle":"Mbunifu au mtu maarufu","creatorNote":"Nafasi ya nukuu iliyoidhinishwa na taarifa ya ushirikiano.","guestTitle":"Maoni ya mteja","guestNote":"Nafasi ya maoni ya mteja yaliyoidhinishwa.","companyTitle":"Mshirika wa biashara","companyNote":"Nafasi ya pendekezo lililothibitishwa na ruhusa ya kutaja shirika.","previous":"Iliyotangulia","next":"Inayofuata","leadEmail":"Anwani ya barua pepe","leadPhone":"Nambari ya WhatsApp","leadAction":"Pata orodha","leadNote":"Onyesho. Hakuna kilichotumwa.","leadDone":"Contact saved.","leadDownload":"Pakua orodha","patternPosition":"Nafasi katika miundo","reviewPosition":"Nafasi katika maoni","contactMethod":"Njia ya mawasiliano","phoneChoice":"Simu","emailChoice":"Barua pepe","consentPhone":"Kwa WhatsApp","consentEmail":"Kwa barua pepe","phoneError":"Jumuisha msimbo wa nchi, kwa mfano +256.","browseShort":"Vinjari","emailMode":"Tumia barua pepe","emailRequired":"Weka anwani yako ya barua pepe.","emailError":"Weka anwani halali ya barua pepe.","phoneRequired":"Weka nambari yako ya WhatsApp.","consentRequired":"Weka tiki ili kukubali kuwasiliana nasi.","patternSearch":"Tafuta mifumo","patternSearchFallback":"Boresha maneno ili kupata matokeo bora","footerLinks":"Viungo vya tovuti","footerNotes":"Maelezo ya marejeo","footerTop":"Rudi juu","evidenceAction":"Vigezo na ushahidi","sourceLink":"Rejeleo asili","patternCore":"muhimu","patternOptional":"hiari","checkPassed":"Ukaguzi umekamilika. Gusa mshale ili kutuma.","checkFailed":"Ukaguzi haukukamilika. Gusa mshale kujaribu tena.","checking":"Inakagua?","sending":"Inatuma?","contactSaved":"Anwani imehifadhiwa.","sendFailed":"Imeshindwa kutuma. Jaribu tena.","normalMotion":"Mwendo wa kawaida"},"ar":{"brand":"المرجع","language":"اللغة","settings":"الإعدادات","menu":"القائمة","title":"الأنماط","intro":"القائمة","browse":"تصفّح الأنماط","patterns":"أنماط التصميم","description":"????? ?????? ??????? ?????.","all":"الكل","navigation":"التنقّل","accessibility":"إمكانية الوصول","commerce":"التجارة","appearance":"المظهر","hospitality":"الضيافة","theme":"المظهر","dark":"داكن","light":"فاتح","motion":"الحركة","system":"استخدام إعداد الجهاز","reduced":"تقليل الحركة","close":"إغلاق","count":"عدد الأنماط: {n}","reviews":"المراجعات","reviewNote":"هذه أمثلة للتنسيق وليست توصيات حقيقية.","people":"أشخاص قد تعرفهم","guests":"آراء العملاء","companies":"من الشركات","creatorTitle":"صانع محتوى أو شخصية عامة","creatorNote":"مساحة لاقتباس معتمد والإفصاح عن الشراكة.","guestTitle":"رأي عميل","guestNote":"مساحة لرأي معتمد من عميل استخدم الخدمة.","companyTitle":"شريك أعمال","companyNote":"مساحة لتوصية موثقة مع إذن بذكر اسم المؤسسة.","previous":"السابق","next":"التالي","leadEmail":"البريد الإلكتروني","leadPhone":"رقم هاتف واتساب","leadAction":"احصل على القائمة","leadNote":"عرض تجريبي. لا إرسال.","leadDone":"Contact saved.","leadDownload":"تنزيل القائمة","patternPosition":"موضع عرض الأنماط","reviewPosition":"موضع عرض المراجعات","contactMethod":"طريقة التواصل","phoneChoice":"هاتف","emailChoice":"بريد","consentPhone":"تواصل عبر واتساب","consentEmail":"تواصل بالبريد","phoneError":"أضف رمز الدولة، مثل ‎+256.","browseShort":"تصفّح","emailMode":"استخدام البريد الإلكتروني","emailRequired":"أدخل بريدك الإلكتروني.","emailError":"أدخل بريدًا إلكترونيًا صالحًا.","phoneRequired":"أدخل رقم واتساب.","consentRequired":"حدّد المربع للموافقة على التواصل معك.","patternSearch":"???? ?? ?????","patternSearchFallback":"???? ????? ????? ?????? ??? ????? ????","footerLinks":"????? ??????","footerNotes":"??????? ??????","footerTop":"?????? ??? ??????","evidenceAction":"???????? ???????","sourceLink":"?????? ??????","patternCore":"?????","patternOptional":"???????","checkPassed":"????? ??????. ???? ????? ???????.","checkFailed":"?? ????? ??????. ???? ????? ???????? ??????.","checking":"???? ???????","sending":"???? ????????","contactSaved":"?? ??? ?????? ???????.","sendFailed":"????? ???????. ???? ??????.","normalMotion":"???? ?????"},"zh-Hans":{"brand":"参考","language":"语言","settings":"设置","menu":"菜单","title":"模式","intro":"清单","browse":"浏览模式","patterns":"设计模式","description":"??????????????","all":"全部","navigation":"导航","accessibility":"无障碍","commerce":"商务","appearance":"外观","hospitality":"餐饮与住宿","theme":"主题","dark":"深色","light":"浅色","motion":"动效","system":"使用设备设置","reduced":"减少动效","close":"关闭","count":"{n} 种模式","reviews":"评价","reviewNote":"这些卡片仅用于展示版式，不是实际推荐。","people":"你可能认识的人","guests":"顾客好评","companies":"企业评价","creatorTitle":"创作者或公众人物","creatorNote":"在此放置经确认的引语和合作关系说明。","guestTitle":"顾客评价","guestNote":"在此放置经授权的顾客反馈。","companyTitle":"商业伙伴","companyNote":"在此放置经核实的推荐，并确认可公开组织名称。","previous":"上一项","next":"下一项","leadEmail":"电子邮箱","leadPhone":"WhatsApp 手机号码","leadAction":"获取清单","leadNote":"演示，不发送。","leadDone":"Contact saved.","leadDownload":"下载清单","patternPosition":"设计模式滚动位置","reviewPosition":"评价滚动位置","contactMethod":"联系方式","phoneChoice":"手机","emailChoice":"邮箱","consentPhone":"通过 WhatsApp 联系我","consentEmail":"给我发邮件","phoneError":"请加上国家代码，例如 +256。","browseShort":"浏览","emailMode":"使用电子邮箱","emailRequired":"请输入电子邮箱。","emailError":"请输入有效的电子邮箱。","phoneRequired":"请输入 WhatsApp 号码。","consentRequired":"请勾选方框以同意联系。","patternSearch":"??????","patternSearchFallback":"?????????????","footerLinks":"????","footerNotes":"????","footerTop":"????","evidenceAction":"???????","sourceLink":"??????","patternCore":"??","patternOptional":"??","checkPassed":"????????????","checkFailed":"?????????????","checking":"?????","sending":"?????","contactSaved":"????????","sendFailed":"?????????","normalMotion":"????"}};
 const get=id=>document.getElementById(id);
 const root=document.documentElement;
 // Keep a touch drag and its settle in one motion, with native scrolling as fallback.
@@ -372,6 +382,25 @@ for(const strip of document.querySelectorAll('.filters'))strip.addEventListener(
   if(target.left<bounds.left||target.right>bounds.right)item.scrollIntoView({inline:'nearest',block:'nearest',behavior:'instant'});
 });
 const cards=[...document.querySelectorAll('[data-topic]')];
+const patternTranslations={"fr":{"language":["Changer de langue","Gardez les raccourcis fr?quents visibles et les liens secondaires dans un menu."],"drawer":["Menu ? deux niveaux","Pr?sentez un index de cat?gories et un niveau de d?tail ? la fois."],"mega":["Navigation visuelle par cat?gorie","Adaptez le panneau ? son contenu."],"settings":["Th?me et animations","Placez un bouton R?glages visible."],"booking":["Achat ou r?servation toujours accessible","Affichez le bouton, le prix et les frais r?currents ensemble."],"cards":["Comparer depuis la liste","Utilisez des ic?nes simples avec des libell?s."],"consent":["Fermeture claire du consentement","Utilisez un bouton de fermeture accessible et indiquez son effet."],"hero":["Ouverture centr?e sur le visuel","Utilisez une image ou une vid?o dominante."],"help":["Chat qui laisse les commandes accessibles","Libellez le bouton et clarifiez les commandes du panneau."],"restaurant":["Menu et r?servation","Associez une image du caf? ? un acc?s direct ? la r?servation."],"compact-mobile-filters":["Filtres mobiles compacts","Gardez la navigation fr?quente dans la zone inf?rieure."],"inline-hero-signup":["Inscription sous la promesse","Placez un formulaire court sous la promesse si l?inscription est prioritaire."]},"es":{"language":["Cambio de idioma visible","Mant?n visibles los accesos frecuentes y re?ne los enlaces secundarios en un men?."],"drawer":["Men? de dos niveles","Muestra un ?ndice de categor?as y un nivel de detalle a la vez."],"mega":["Navegaci?n visual por categor?as","Ajusta el panel a su contenido."],"settings":["Tema y movimiento","Coloca un bot?n de ajustes visible."],"booking":["Compra o reserva siempre accesible","Muestra juntos el bot?n, el precio y los costes recurrentes."],"cards":["Comparar desde la lista","Usa iconos sencillos con etiquetas."],"consent":["Cierre claro del aviso de consentimiento","Ofrece un bot?n de cierre accesible e indica su efecto."],"hero":["Apertura centrada en la imagen","Usa una imagen o un v?deo dominante."],"help":["Chat que deja libres los controles","Etiqueta el bot?n y aclara los controles del panel."],"restaurant":["Men? y reservas","Combina una imagen del caf? con un acceso directo a la reserva."],"compact-mobile-filters":["Filtros m?viles compactos","Mant?n la navegaci?n frecuente en la zona inferior."],"inline-hero-signup":["Registro debajo de la propuesta","Coloca un formulario breve debajo de la propuesta si registrarse es el objetivo principal."]},"sw":{"language":["Chaguo la lugha linaloonekana","Weka njia za mkato zinazoletumika mara nyingi wazi na viungo vingine kwenye menyu."],"drawer":["Menyu ya ngazi mbili","Onyesha orodha ya kategoria na ngazi moja ya maelezo kwa wakati."],"mega":["Urambazaji wa kategoria kwa picha","Linganisha ukubwa wa paneli na maudhui yake."],"settings":["Mandhari na mwendo","Weka kitufe cha mipangilio kinachoonekana."],"booking":["Ununuzi au uhifadhi unaofikika","Onyesha kitufe, bei na gharama zinazojirudia pamoja."],"cards":["Linganisha kutoka kwenye orodha","Tumia ikoni rahisi zenye lebo."],"consent":["Kufunga ujumbe wa idhini kwa uwazi","Weka kitufe cha kufunga kinachofikika na eleza matokeo yake."],"hero":["Utangulizi unaoongozwa na picha","Tumia picha au video moja kuu."],"help":["Gumzo lisilofunika vidhibiti","Weka lebo kwenye kitufe na vidhibiti vilivyo wazi."],"restaurant":["Menyu na uhifadhi","Onyesha picha ya mkahawa pamoja na njia ya kuhifadhi nafasi."],"compact-mobile-filters":["Vichujio vifupi vya simu","Weka vitufe vinavyotumika mara nyingi sehemu ya chini."],"inline-hero-signup":["Usajili chini ya ahadi","Weka fomu fupi chini ya ahadi ikiwa usajili ndio lengo kuu."]},"ar":{"language":["????? ????? ?????","???? ?????????? ???????? ????? ??? ??????? ???????? ?? ?????."],"drawer":["????? ???? ????????","???? ???? ?????? ?????? ?????? ?? ???????? ?? ?? ???."],"mega":["???? ???? ??? ?????","???? ??? ?????? ??????? ????????."],"settings":["?????? ???????","?? ?? ??????? ??????."],"booking":["?????? ?? ????? ?? ?????? ????","???? ?? ?????? ?????? ????????? ???????? ????."],"cards":["???????? ?? ???????","?????? ?????? ????? ?? ??????."],"consent":["????? ????? ???????? ?????","???? ?? ????? ???? ?????? ???? ????? ????."],"hero":["?????? ????? ??? ??????","?????? ???? ?? ????? ??????? ??????."],"help":["?????? ?? ???? ????? ??????","???? ?? ???????? ????? ????? ??????."],"restaurant":["??????? ??????","???? ???? ?????? ????? ???? ?????."],"compact-mobile-filters":["????? ????? ??????","?? ?????? ?????? ???????? ?? ????? ??????."],"inline-hero-signup":["??????? ??? ?????","?? ??????? ?????? ??? ????? ??? ??? ??????? ?? ????? ???????."]},"zh-Hans":{"language":["???????","?????????????????????????"],"drawer":["??????","????????????????"],"mega":["???????","??????????"],"settings":["???????","????????????"],"booking":["?????????","???????????????????"],"cards":["??????","??????????????"],"consent":["????????","??????????????????????"],"hero":["????????","??????????????"],"help":["????????","??????????????????"],"restaurant":["?????","??????????????"],"compact-mobile-filters":["????????","????????????"],"inline-hero-signup":["???????????","???????????????????????"]}};
+const originalPatterns=cards.map(card=>({
+  card,
+  title:card.querySelector('h3').textContent,
+  summary:card.querySelector('p:not(.kicker)').textContent,
+  status:card.querySelector('.kicker').textContent.split(' / ')[0]
+}));
+function translatePatterns(locale){
+  const labels=copy[locale];
+  for(const {card,title,summary,status} of originalPatterns){
+    const text=patternTranslations[locale]?.[card.id.slice(8)]??[title,summary];
+    card.lang=locale;
+    card.dir=root.dir;
+    card.querySelector('h3').textContent=text[0];
+    card.querySelector('p:not(.kicker)').textContent=text[1];
+    card.querySelector('.kicker').textContent=labels[status==='core'?'patternCore':'patternOptional']+' / '+labels[card.dataset.topic];
+    card.querySelector('[data-pattern-detail]').textContent=labels.evidenceAction+' ?';
+  }
+}
 const locales=[...document.querySelectorAll('[data-locale]')];
 const themes=[...document.querySelectorAll('input[name="theme"]')];
 const motionOptions=[...document.querySelectorAll('input[name="motion"]')];
@@ -408,6 +437,14 @@ let openPanel=null;
 function read(id){try{return localStorage.getItem('reference-'+id)}catch{return null}}
 function write(id,value){try{localStorage.setItem('reference-'+id,value)}catch{}}
 function updateCount(){get('count').textContent=copy[root.lang].count.replace('{n}',new Intl.NumberFormat(root.lang).format(cards.filter(card=>!card.hidden).length))}
+function refreshLeadFeedback(){
+  const feedback=get('lead-feedback');
+  if(feedback)feedback.textContent=copy[root.lang][feedback.dataset.message]??'';
+}
+function setLeadFeedback(message){
+  get('lead-feedback').dataset.message=message;
+  refreshLeadFeedback();
+}
 function setLanguage(value){
   root.lang=value;
   root.dir=value==='ar'?'rtl':'ltr';
@@ -421,13 +458,16 @@ function setLanguage(value){
   const current=get('current-language');
   current.textContent=locales.find(button=>button.dataset.locale===value).textContent;
   current.lang=value;
-  if(!get('lead-result').hidden)get('lead-status').textContent=copy[value].leadDone;
+  if(!get('lead-result').hidden)get('lead-status').textContent=copy[value]['contactSaved'];
   if(document.getElementById('lead-contact')){
     syncLeadCopy();
     for(const error of document.querySelectorAll('#hero-lead .lead-error')){
       if(error.dataset.issue)error.textContent=copy[value][error.dataset.issue];
     }
   }
+  translatePatterns(value);
+  if(patternSearch.value)filterPatterns();
+  refreshLeadFeedback();
   updateCount();
 }
 function setTheme(value){
@@ -502,9 +542,10 @@ window.addEventListener('scroll',positionPanel,{passive:true});
 viewport?.addEventListener('resize',positionPanel);
 viewport?.addEventListener('scroll',positionPanel);
 const savedLanguage=read('language');
-setLanguage(Object.hasOwn(copy,savedLanguage)?savedLanguage:'en');
+
 setTheme(read('theme')==='light'?'light':'dark');
-setMotion(read('motion')==='reduced'?'reduced':'system');
+const savedMotion=read('motion');
+setMotion(['normal','reduced'].includes(savedMotion)?savedMotion:'system');
 for(const button of locales)button.addEventListener('click',()=>{
   setLanguage(button.dataset.locale);
   write('language',button.dataset.locale);
@@ -513,6 +554,7 @@ for(const button of locales)button.addEventListener('click',()=>{
 for(const radio of themes)radio.addEventListener('change',()=>{setTheme(radio.value);write('theme',radio.value)});
 function setMotion(value){
   root.dataset.motion=value;
+  if(value==='reduced'){pageGesture=undefined;endPageMotion()}
   for(const radio of motionOptions)radio.checked=radio.value===value;
 }
 for(const radio of motionOptions)radio.addEventListener('change',()=>{setMotion(radio.value);write('motion',radio.value)});
@@ -551,11 +593,17 @@ function searchWords(value){
   return value.normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase()
     .match(/[\p{L}\p{N}]+/gu)??[];
 }
-const patternIndex=cards.map(card=>({
-  card,
-  title:searchWords(card.querySelector('h3').textContent),
-  words:searchWords(card.querySelector('h3').textContent+' '+card.querySelector('p:not(.kicker)').textContent+' '+card.dataset.topic),
-}));
+function patternIndex(){
+  return originalPatterns.map(({card,title,summary})=>{
+    const localizedTitle=card.querySelector('h3').textContent;
+    const localizedSummary=card.querySelector('p:not(.kicker)').textContent;
+    return {
+      card,
+      title:searchWords(localizedTitle),
+      words:searchWords([localizedTitle,localizedSummary,copy[root.lang][card.dataset.topic],title,summary,card.dataset.topic].join(' ')),
+    };
+  });
+}
 function similarity(query,word){
   if(word===query)return 20;
   if(word.startsWith(query))return 12;
@@ -571,8 +619,9 @@ function similarity(query,word){
 function filterPatterns(){
   const topic=filters.find(button=>button.getAttribute('aria-pressed')==='true').dataset.filter;
   const terms=searchWords(patternSearch.value);
-  const candidates=patternIndex.filter(({card})=>topic==='all'||card.dataset.topic===topic);
-  const ranked=(candidates.length?candidates:patternIndex).map(item=>{
+  const index=patternIndex();
+  const candidates=index.filter(({card})=>topic==='all'||card.dataset.topic===topic);
+  const ranked=(candidates.length?candidates:index).map(item=>{
     const exact=terms.every(term=>item.words.includes(term));
     const score=terms.reduce((total,term)=>total+Math.max(0,...item.words.map(word=>similarity(term,word)),...item.title.map(word=>similarity(term,word)*1.3)),0);
     return {...item,exact,score};
@@ -609,7 +658,20 @@ const detail=get('pattern-detail');
 for(const button of document.querySelectorAll('[data-pattern-detail]'))button.addEventListener('click',()=>{
   const card=button.closest('article');
   get('pattern-detail-title').textContent=card.querySelector('h3').textContent;
-  get('pattern-detail-body').replaceChildren(card.querySelector('template').content.cloneNode(true));
+  const body=get('pattern-detail-body');
+  const content=card.querySelector('template').content.cloneNode(true);
+  detail.lang=root.lang;
+  body.dir=root.dir;
+  get('pattern-detail-title').dir=root.dir;
+  if(root.lang==='en'){
+    body.replaceChildren(content);
+  }else{
+    const summary=document.createElement('p');
+    summary.textContent=card.querySelector('p:not(.kicker)').textContent;
+    const source=content.querySelector('a');
+    source.textContent=copy[root.lang].sourceLink;
+    body.replaceChildren(summary,source);
+  }
   detail.showModal();
 });
 const guides=new Map([...document.querySelectorAll("[data-scroll-guide]")].map(input=>[input.dataset.scrollGuide,input]));
@@ -701,13 +763,13 @@ window.leadCheckReady=token=>{
   if(request?.value===contact.value&&request.type===contact.type&&consent.checked){
     lead.requestSubmit();
   }else{
-    get('lead-feedback').textContent='Spam check passed. Tap the arrow to send.';
+    setLeadFeedback('checkPassed');
   }
 };
 window.leadCheckError=()=>{
   pendingCheck=undefined;
   get('lead-note').hidden=true;
-  get('lead-feedback').textContent='Spam check could not finish. Tap the arrow to retry.';
+  setLeadFeedback('checkFailed');
 };
 lead.addEventListener('submit',async event=>{
   event.preventDefault();
@@ -757,11 +819,11 @@ lead.addEventListener('submit',async event=>{
     lastSubmission=undefined;
     lead.reset();
     setContactChannel('tel');
-    feedback.textContent='';
+    setLeadFeedback('');
     get('lead-result').hidden=false;
-    get('lead-status').textContent='Contact saved.';
+    get('lead-status').textContent=copy[root.lang].contactSaved;
   }catch{
-    feedback.textContent='Could not send. Please try again.';
+    setLeadFeedback('sendFailed');
   }finally{
     submit.disabled=false;
   }
@@ -777,4 +839,5 @@ for(const guide of guides.values()){
   railState(rail);
 }
 get('copyright-year').textContent=String(new Date().getFullYear());
+setLanguage(Object.hasOwn(copy,savedLanguage)?savedLanguage:'en');
 </script></body></html>

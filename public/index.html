@@ -217,7 +217,7 @@ html[data-page-moving]{scroll-snap-type:none}
 @media(max-width:699px),(max-width:950px) and (max-height:550px) and (pointer:coarse){
   .section{justify-content:flex-start;padding-block-start:calc(var(--safe-top) + clamp(18px,3svh,28px))}
   .section>h2{margin-block:0;line-height:1.2}
-  .section>.filters{margin-block:clamp(6px,1.4svh,13px) clamp(8px,1.8svh,16px)}
+  .section>.filters,.collection-toolbar>.filters{margin-block:clamp(6px,1.4svh,13px) clamp(8px,1.8svh,16px)}
   .section>.card-rail{grid-auto-columns:min(88%,360px)}
   #reviews>.card-rail{margin-block-start:clamp(2px,1.2svh,10px)}
   #reviews>.rail-scrubber{margin-block-start:clamp(2px,1.4svh,12px)}
@@ -233,6 +233,33 @@ html[data-page-moving]{scroll-snap-type:none}
 .lead-field:has([aria-invalid=true]){border-color:var(--error-line)}
 :root[data-motion=reduced] *, :root[data-motion=reduced] *::before, :root[data-motion=reduced] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Fit desktop section controls and content in one view when space permits. */
+@media(min-width:700px) and (pointer:fine){
+  .section{padding-block:calc(var(--safe-top) + clamp(18px,3.5vh,34px)) clamp(18px,3.5vh,34px)}
+  .section h2{font-size:clamp(2rem,3.7vw,3rem);line-height:1.14;margin-block:0 6px}
+  .section>p{margin-block:0 10px}
+  .collection-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin-block:4px 8px}
+  .collection-toolbar .collection-search{flex:0 1 270px;margin:0;max-inline-size:100%}
+  .collection-search input{min-block-size:40px}
+  .section .filters{gap:4px;margin:0}
+  .section .filters button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:40px;padding:0;border:0;background:transparent;color:var(--fg)}
+  .section .filters button span{padding:2px 8px;border:1px solid var(--line);border-radius:999px;font-size:.8rem;line-height:1.6}
+  .section .filters button[aria-pressed=true] span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .section .card-rail{padding-block:4px 6px}
+  .section .card-rail article{padding:clamp(12px,2vw,20px)}
+  .section .kicker{margin:0 0 5px}
+  .section .card-rail h3{font-size:1.25rem;line-height:1.2}
+  .section .card-rail p:not(.kicker){margin-block:4px 10px;line-height:1.45}
+  .section .pattern-card button{min-height:38px;padding:3px 10px;font-size:.85rem}
+  .section .rail-scrubber,.section .rail-scrubber input{min-height:40px;height:40px}
+}
+@media(min-width:700px) and (min-height:520px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html:not([data-motion=reduced],[data-search-editing]):not(:has(#lead-contact:focus,dialog[open])){
+    scroll-snap-type:block proximity;
+  }
+  .hero,.section{scroll-snap-align:start}
+  .hero{scroll-margin-block-start:var(--frame)}
+}
 </style><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer onerror="leadCheckError()"></script></head>
 <body><main id="top">
 <section class="hero" aria-labelledby="title">
@@ -269,12 +296,13 @@ html[data-page-moving]{scroll-snap-type:none}
 </form></div><a class="browse-link" href="#patterns" data-label="browse" aria-label="Browse patterns"><span data-text="browseShort">Browse</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m-5-5 5 5 5-5"/></svg></a></div>
 </section>
 <section id="patterns" class="section"><h2 data-text="patterns">Design patterns</h2><p data-text="description">Patterns are summarized in your language.</p>
-<form id="pattern-search-form" class="collection-search" role="search" aria-label="Search patterns">
+<div class="collection-toolbar"><form id="pattern-search-form" class="collection-search" role="search" aria-label="Search patterns">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
 <label class="sr" for="pattern-search" data-text="patternSearch">Search patterns</label><input id="pattern-search" type="search" placeholder="Search patterns" autocomplete="off" aria-controls="pattern-rail">
 </form>
 <div class="filters" role="group" data-label="patterns" aria-label="Design patterns">
 <button data-filter="all" aria-pressed="true"><span data-text="all">All</span></button><button data-filter="navigation" aria-pressed="false"><span data-text="navigation">Navigation</span></button><button data-filter="accessibility" aria-pressed="false"><span data-text="accessibility">Accessibility</span></button><button data-filter="commerce" aria-pressed="false"><span data-text="commerce">Commerce</span></button><button data-filter="appearance" aria-pressed="false"><span data-text="appearance">Appearance</span></button><button data-filter="hospitality" aria-pressed="false"><span data-text="hospitality">Hospitality</span></button></div>
+</div>
 <p id="pattern-search-feedback" role="status"></p>
 <div class="rail-heading"><p id="count" role="status"></p></div><div class="card-rail" id="pattern-rail" role="region" tabindex="0" data-label="patterns" aria-label="Design patterns"><article class="pattern-card" lang="en" dir="ltr" id="pattern-language" data-topic="navigation"><p class="kicker">core / navigation</p><h3>Visible language switching</h3><p>Keep frequent tools in a persistent shortcut rail and secondary links in an expandable menu.</p><button type="button" data-pattern-detail aria-haspopup="dialog">Acceptance and evidence &rarr;</button><template><p>Keep frequent tools in a persistent shortcut rail and secondary links in an expandable menu. When offering multiple languages, expose a visibly labeled language control in the primary interface so visitors can find it before opening secondary navigation. Show languages by their own names. If using an animated underline, expose an equivalent keyboard-focus cue.</p><p>Given a visitor cannot read the current interface language, when they view the opening page, then they can find the language control without opening a secondary menu and identify a supported language by its own name.</p><p>user-demonstrated · <a href="https://sim.oura.com/fr/">Original reference</a></p><code>reference-oura-transport-persistent-sidebar-and-menu</code></template></article>
 <article class="pattern-card" lang="en" dir="ltr" id="pattern-drawer" data-topic="navigation"><p class="kicker">optional / navigation</p><h3>Two-level navigation drawer</h3><p>Use a compact category index with one level of detail per view.</p><button type="button" data-pattern-detail aria-haspopup="dialog">Acceptance and evidence &rarr;</button><template><p>Use a compact category index with one level of detail per view. Keep back and close distinct. Label the next step as an assessment when eligibility is required.</p><p>Open the drawer, enter a category, go back and close it with keyboard and touch. Verify focus recovery and that the page behind the open drawer cannot receive focus.</p><p>user-demonstrated · <a href="https://www.hims.com/">Original reference</a></p><code>reference-hims-nested-right-navigation-drawer</code></template></article>

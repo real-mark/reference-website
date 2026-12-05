@@ -20,3 +20,7 @@ database_id = "482e8aa9-2c60-4239-8530-4167b73e3f08"
 [[send_email]]
 name = "LEAD_EMAIL"
 allowed_sender_addresses = ["leads@yobundle.com"]
+
+[triggers]
+# 08:00 and 20:00 in Africa/Kampala (UTC+3).
+crons = ["0 5,17 * * *"]

@@ -21,29 +21,31 @@ async function readForm(request) {
   }
 }
 
-async function notify(env, lead) {
-  try {
-    const result = await env.LEAD_EMAIL.send({
+export default {
+  async scheduled(controller, env) {
+    if (!env.LEAD_EMAIL) return;
+    const cutoff = new Date(controller.scheduledTime).toISOString();
+    const { results: leads } = await env.DB.prepare(
+      "SELECT id, channel, contact, created_at FROM leads WHERE notification = 'pending' AND created_at <= ? ORDER BY created_at, id",
+    ).bind(cutoff).all();
+    if (!leads.length) return;
+
+    const { messageId } = await env.LEAD_EMAIL.send({
       from: env.LEAD_FROM,
       to: env.LEAD_TO,
-      subject: "New website lead",
-      text: [
-        `Lead ID: ${lead.id}`,
-        `Received: ${lead.createdAt}`,
+      subject: `Website leads digest (${leads.length})`,
+      text: leads.map(lead => [
+        `Received (UTC): ${lead.created_at}`,
         `Contact via ${lead.channel}: ${lead.contact}`,
-        `Contact consent recorded: ${env.CONSENT_VERSION}`,
-      ].join("\n"),
+        `Lead ID: ${lead.id}`,
+      ].join("\n")).join("\n\n"),
     });
-    await env.DB.prepare("UPDATE leads SET notification = 'accepted', email_message_id = ? WHERE id = ?")
-      .bind(result.messageId, lead.id).run();
-  } catch {
-    // Pending records remain visible in D1 if email or the status update fails.
-    console.error("Lead notification could not be confirmed", lead.id);
-  }
-}
+    await env.DB.prepare(
+      "UPDATE leads SET notification = 'accepted', email_message_id = ? WHERE notification = 'pending' AND id IN (SELECT value FROM json_each(?))",
+    ).bind(messageId, JSON.stringify(leads.map(lead => lead.id))).run();
+  },
 
-export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, env) {
     if (new URL(request.url).pathname !== "/api/contact") return reply(404, { error: "not_found" });
     if (request.method !== "POST") return reply(405, { error: "method_not_allowed" });
     if (request.headers.get("Origin") !== env.SITE_ORIGIN) return reply(403, { error: "invalid_origin" });
@@ -106,7 +108,6 @@ export default {
           ? reply(200, { ok: true, id })
           : reply(409, { error: "submission_id_conflict" });
       }
-      if (env.LEAD_EMAIL) ctx.waitUntil(notify(env, { id, channel, contact: normalized, createdAt }));
       return reply(201, { ok: true, id });
     } catch (error) {
       console.error("Contact submission could not be confirmed", stage, error.name, id);

@@ -5,8 +5,8 @@
 <title>Website reference</title>
 <script>try{if(localStorage.getItem('reference-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 <style>
-:root{--hero-art:url("reference-hero.webp");--hero-frame-line:#eee5d46b;color-scheme:dark;accent-color:var(--accent);--bg:#141916;--fg:#f4f1e7;--mute:#babfb6;--panel:#1d2621;--line:#546159;--accent:#dcecc3;--focus:#e3ba79;--accent-ink:#17231e;--image-ink:#fff8e8;--image-base:#252f24;--image-fade:#101711ef;--image-shade:#141b13da;--header-fade:#151c16a6;--glass:#17211bb8;--glass-line:#f7efdc65;--glass-hover:#314337;--image-focus:#e3ba79;--menu-veil:#090e0bc2;--shadow:#0008;--rail:#18221eee;--rail-line:#67736a;--error-surface:#412b26;--error-text:#ffe1d5;--error-line:#efa78e}
-:root[data-theme=light]{--hero-art:url("reference-hero-light.webp");--hero-frame-line:#49443552;color-scheme:only light;accent-color:var(--accent);--bg:#eeeae0;--fg:#202a23;--mute:#4e5a50;--panel:#faf7ef;--line:#9ba89e;--accent:#d4e9c4;--focus:#93481b;--accent-ink:#263628;--image-ink:#fdf4e2;--image-base:#3a4a35;--image-fade:#182419e8;--image-shade:#263325d9;--header-fade:#223224a6;--glass:#314732dc;--glass-line:#eef4d875;--glass-hover:#486246;--image-focus:#ffe0a8;--menu-veil:#263126a8;--shadow:#27382d53;--rail:#304332f5;--rail-line:#7f9878;--error-surface:#fff1e7;--error-text:#602d24;--error-line:#b05643}
+:root{--hero-art:url("reference-hero.webp");--hero-frame-line:#eee5d46b;color-scheme:dark;accent-color:var(--accent);--theme-dark-surface:#141916;--theme-light-surface:#eeeae0;--bg:var(--theme-dark-surface);--fg:#f4f1e7;--mute:#babfb6;--panel:#1d2621;--line:#546159;--accent:#dcecc3;--focus:#e3ba79;--accent-ink:#17231e;--image-ink:#fff8e8;--image-base:#252f24;--image-fade:#101711ef;--image-shade:#141b13da;--header-fade:#151c16a6;--glass:#17211bb8;--glass-line:#f7efdc65;--glass-hover:#314337;--image-focus:#e3ba79;--menu-veil:#090e0bc2;--shadow:#0008;--rail:#18221eee;--rail-line:#67736a;--error-surface:#412b26;--error-text:#ffe1d5;--error-line:#efa78e}
+:root[data-theme=light]{--hero-art:url("reference-hero-light.webp");--hero-frame-line:#49443552;color-scheme:only light;accent-color:var(--accent);--bg:var(--theme-light-surface);--fg:#202a23;--mute:#4e5a50;--panel:#faf7ef;--line:#9ba89e;--accent:#d4e9c4;--focus:#93481b;--accent-ink:#263628;--image-ink:#fdf4e2;--image-base:#3a4a35;--image-fade:#182419e8;--image-shade:#263325d9;--header-fade:#223224a6;--glass:#314732dc;--glass-line:#eef4d875;--glass-hover:#486246;--image-focus:#ffe0a8;--menu-veil:#263126a8;--shadow:#27382d53;--rail:#304332f5;--rail-line:#7f9878;--error-surface:#fff1e7;--error-text:#602d24;--error-line:#b05643}
 *{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.6 system-ui,sans-serif}
 a{color:inherit} button,select{font:inherit;color:inherit;min-height:44px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 15px} button{cursor:pointer} :focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 main{--frame:0px;--hero-height:100vh;padding:var(--frame)} @supports(height:100svh){main{--hero-height:100svh}} .hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(var(--hero-height) - var(--frame) * 2);display:flex;flex-direction:column;justify-content:space-between;color:var(--image-ink);color-scheme:dark;background:var(--image-base)}
@@ -105,9 +105,6 @@ footer{padding:22px;text-align:center;border-top:1px solid var(--line)}@media(ma
   #patterns>p,#reviews>p{font-size:.86rem;margin-block:4px 8px}
   .rail-heading #count{font-size:.8rem}
   .filters{flex-wrap:nowrap;gap:4px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;margin:0 0 8px;padding-inline:4px;padding-block:2px}
-  .filters button{flex:none;display:inline-flex;align-items:center;justify-content:center;min-inline-size:44px;min-block-size:44px;padding:0;border:0;background:transparent;font-size:.8rem;white-space:nowrap}
-  .filters button[aria-pressed=true]{background:transparent;color:var(--fg)}
-  .filters button[aria-pressed=true] span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
   .filters button:focus-visible{outline-offset:-2px}
 }
  .hero-lead{max-width:39rem;margin-block-start:8px}.lead-options{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-block-start:5px}
@@ -208,14 +205,18 @@ html[data-page-moving]{scroll-snap-type:none}
 .section-footer{margin-block-start:auto;padding:12px 0 0;text-align:start}
 .section-footer p{margin:2px 0 0;text-align:center;color:var(--mute);font-size:.8rem}
 .footer-links{display:flex;justify-content:safe center;gap:4px;overflow-x:auto;overscroll-behavior-inline:contain;padding:0 4px 2px;margin-inline:-4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.footer-links a{flex:none;display:inline-flex;align-items:center;min-block-size:44px;font-size:.8rem;text-decoration:none;white-space:nowrap}
-.footer-links a span{display:block;padding:2px 8px;border:1px solid var(--line);border-radius:999px}
-@media(max-width:699px){
-  .filters button span,.footer-links a span{display:block;padding:2px 8px;border:1px solid var(--line);border-radius:999px;font-size:.8rem;line-height:1.6}
-  .footer-links a{min-inline-size:44px;justify-content:center}
+/* The actual button or link owns the visible pill and the whole hit area. */
+.filters button,.footer-links a{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  min-inline-size:32px;min-block-size:32px;padding:3px 8px;border:1px solid var(--line);
+  border-radius:999px;background:transparent;color:var(--fg);
+  font-size:.8rem;line-height:1.35;text-decoration:none;white-space:nowrap;
 }
-.footer-links a:focus-visible span{background:var(--panel)}
-.footer-links a:focus-visible{outline-offset:-2px;border-radius:999px}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.filters button:focus-visible,.footer-links a:focus-visible{outline-offset:-2px}
+@media(max-width:699px),(pointer:coarse){
+  .filters button,.footer-links a{min-inline-size:44px;min-block-size:44px}
+}
 @media(max-width:699px),(max-width:950px) and (max-height:550px) and (pointer:coarse){
   .section{justify-content:flex-start;padding-block-start:calc(var(--safe-top) + clamp(18px,3svh,28px))}
   .section>h2{margin-block:0;line-height:1.2}
@@ -244,9 +245,6 @@ html[data-page-moving]{scroll-snap-type:none}
   .collection-toolbar .collection-search{flex:0 1 270px;margin:0;max-inline-size:100%}
   .collection-search input{min-block-size:40px}
   .section .filters{gap:4px;margin:0}
-  .section .filters button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:40px;padding:0;border:0;background:transparent;color:var(--fg)}
-  .section .filters button span{padding:2px 8px;border:1px solid var(--line);border-radius:999px;font-size:.8rem;line-height:1.6}
-  .section .filters button[aria-pressed=true] span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
   .section .card-rail{padding-block:4px 6px}
   .section .card-rail article{padding:clamp(12px,2vw,20px)}
   .section .kicker{margin:0 0 5px}
@@ -263,17 +261,15 @@ html[data-page-moving]{scroll-snap-type:none}
   .hero{scroll-margin-block-start:var(--frame)}
 }
 /* Invert theme colors for pointer hover without adding a second outline. */
-:root{--inverse-surface:var(--fg);--inverse-ink:var(--bg)}
-.hero .glass{--inverse-surface:var(--image-ink);--inverse-ink:var(--image-base)}
-.lead-action{--inverse-surface:var(--accent-ink);--inverse-ink:var(--accent)}
+:root{--inverse-surface:var(--theme-light-surface);--inverse-ink:var(--theme-dark-surface)}
+:root[data-theme=light]{--inverse-surface:var(--theme-dark-surface);--inverse-ink:var(--theme-light-surface)}
 .controls .glass[aria-expanded=true]{
   background:var(--inverse-surface);color:var(--inverse-ink);border-color:var(--inverse-surface);
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   html:not([data-motion=reduced]) :is(
-    button:not(:disabled,.filters button):hover,
-    .filters button:hover span,
-    .footer-links a:hover span,
+    button:not(:disabled):hover,
+    .footer-links a:hover,
     .theme-options label:hover>span
   ){
     background:var(--inverse-surface);color:var(--inverse-ink);border-color:var(--inverse-surface);

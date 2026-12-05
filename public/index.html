@@ -392,6 +392,21 @@ html[data-page-moving]{scroll-snap-type:none}
 @media(max-width:699px),(max-width:950px) and (max-height:550px) and (pointer:coarse){
   html:not([data-motion=reduced]) #drawer[open]{animation-name:popup-rise}
 }
+/* Desktop hero navigation is text and line icons over the current image. */
+@media(min-width:700px) and (pointer:fine){
+  .hero header #utility-controls{column-gap:clamp(8px,1.4vw,22px)}
+  .hero header #utility-controls>.glass{
+    background:transparent;border-color:transparent;backdrop-filter:none;
+    box-shadow:none;color:var(--image-ink);padding-inline:5px;
+    text-underline-offset:.28em;
+  }
+  .hero header #utility-controls>.glass[aria-expanded=true]{text-decoration:underline}
+  #home-search-trigger{align-items:center;gap:8px}
+  .header-search-icon{inline-size:19px;block-size:19px;flex:none}
+}
+@media(min-width:700px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html:not([data-motion=reduced]) .hero header #utility-controls>.glass:hover{text-decoration:underline}
+}
 </style><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer onerror="leadCheckError()"></script></head>
 <body><main id="top">
 <section class="hero" aria-labelledby="title">
@@ -414,7 +429,7 @@ html[data-page-moving]{scroll-snap-type:none}
 <label><input class="sr" type="radio" name="motion" value="normal"><span data-text="normalMotion">Normal motion</span></label>
 <label><input class="sr" type="radio" name="motion" value="reduced"><span data-text="reduced">Reduce motion</span></label>
 </div></fieldset></div><div class="popup-close"><button type="button" data-close-popup data-label="close" aria-label="Close">&times;</button></div></dialog>
-<button id="menu-trigger" class="glass" data-open="drawer" aria-haspopup="dialog" aria-controls="drawer"><span class="only-desktop" data-text="menu">Menu</span><span class="only-mobile" data-text="more">More</span><span id="menu-location" class="menu-location">Home</span></button><button id="home-search-trigger" class="glass" type="button" data-text="homeSearch" aria-haspopup="dialog" aria-controls="home-search-panel">Search</button></div></header>
+<button id="menu-trigger" class="glass" data-open="drawer" aria-haspopup="dialog" aria-controls="drawer"><span class="only-desktop" data-text="menu">Menu</span><span class="only-mobile" data-text="more">More</span><span id="menu-location" class="menu-location">Home</span></button><button id="home-search-trigger" class="glass" type="button" aria-haspopup="dialog" aria-controls="home-search-panel"><svg class="header-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg><span data-text="homeSearch">Search</span></button></div></header>
 <div class="hero-content"><div class="hero-copy"><h1 id="title" data-text="title">Patterns</h1><p data-text="intro">Checklist</p><form id="hero-lead" class="hero-lead" aria-describedby="lead-note">
 <div class="lead-field"><label class="sr" id="lead-contact-label" for="lead-contact">WhatsApp phone number</label><input id="lead-contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp" required>
 <button class="lead-action" type="submit" data-label="leadAction" aria-label="Get the checklist" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>

@@ -5,8 +5,36 @@
 <title>Website reference</title>
 <script>try{if(localStorage.getItem('reference-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 <style>
-:root{--hero-art:url("reference-hero.webp");--hero-frame-line:#eee5d46b;color-scheme:dark;accent-color:var(--accent);--theme-dark-surface:#141916;--theme-light-surface:#eeeae0;--bg:var(--theme-dark-surface);--fg:#f4f1e7;--mute:#babfb6;--panel:#1d2621;--line:#546159;--accent:var(--interaction-green-light);--focus:#e3ba79;--accent-ink:#17231e;--image-ink:#fff8e8;--image-base:#252f24;--glass:#17211bb8;--glass-line:#f7efdc65;--glass-hover:#314337;--image-focus:#e3ba79;--menu-veil:#090e0bc2;--shadow:#0008;--rail:#18221eee;--rail-line:#67736a;--error-surface:#412b26;--error-text:#ffe1d5;--error-line:#efa78e}
-:root[data-theme=light]{--hero-art:url("reference-hero-light.webp");--hero-frame-line:#49443552;color-scheme:only light;accent-color:var(--accent);--bg:var(--theme-light-surface);--fg:#202a23;--mute:#4e5a50;--panel:#faf7ef;--line:#9ba89e;--accent:#d4e9c4;--focus:#93481b;--accent-ink:var(--interaction-green-dark);--image-ink:var(--interaction-green-dark);--image-base:var(--theme-light-surface);--glass:var(--panel);--glass-line:var(--line);--glass-hover:var(--accent);--image-focus:var(--focus);--menu-veil:#263126a8;--shadow:#27382d53;--rail:var(--theme-light-surface);--rail-line:var(--line);--error-surface:#fff1e7;--error-text:#602d24;--error-line:#b05643}
+/* The Luxe swatches are the source for both themes and their control states. */
+:root{
+  --palette-mocha:#322d29;--palette-wine:#72383d;--palette-taupe:#ac9c8d;
+  --palette-sand:#d1c7bd;--palette-grey:#d9d9d9;--palette-cream:#efe9e1;
+  color-scheme:dark;accent-color:var(--accent);
+  --hero-art:url("reference-hero-mocha.webp");--hero-frame-line:color-mix(in srgb,var(--palette-sand) 58%,transparent);
+  --bg:var(--palette-mocha);--fg:var(--palette-cream);--mute:var(--palette-sand);
+  --panel:color-mix(in srgb,var(--palette-mocha) 90%,var(--palette-taupe));
+  --line:color-mix(in srgb,var(--palette-mocha) 35%,var(--palette-taupe));
+  --accent:var(--palette-sand);--accent-ink:var(--palette-mocha);--focus:var(--palette-sand);
+  --image-ink:var(--fg);--image-base:var(--bg);--image-focus:var(--focus);
+  --glass:var(--panel);--glass-line:var(--line);--glass-hover:var(--palette-wine);
+  --rail:var(--palette-mocha);--rail-line:var(--line);
+  --menu-veil:color-mix(in srgb,var(--palette-mocha) 75%,transparent);
+  --shadow:color-mix(in srgb,var(--palette-mocha) 65%,transparent);
+  --error-surface:var(--palette-wine);--error-text:var(--palette-cream);--error-line:var(--palette-taupe);
+  --inverse-surface:var(--palette-cream);--inverse-ink:var(--palette-mocha);
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --hero-art:url("reference-hero-light.webp");--hero-frame-line:var(--palette-taupe);
+  --bg:var(--palette-cream);--fg:var(--palette-mocha);
+  --mute:color-mix(in srgb,var(--palette-mocha) 76%,var(--palette-taupe));
+  --panel:color-mix(in srgb,var(--palette-cream) 78%,var(--palette-grey));
+  --line:color-mix(in srgb,var(--palette-taupe) 75%,var(--palette-mocha));
+  --accent:var(--palette-sand);--accent-ink:var(--palette-mocha);--focus:var(--palette-wine);
+  --glass-hover:var(--palette-sand);--rail:var(--palette-cream);
+  --error-surface:var(--palette-sand);--error-text:var(--palette-wine);--error-line:var(--palette-wine);
+  --inverse-surface:var(--palette-wine);--inverse-ink:var(--palette-cream);
+}
 *{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.6 system-ui,sans-serif}
 a{color:inherit} button,select{font:inherit;color:inherit;min-height:44px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 15px} button{cursor:pointer} :focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 main{--frame:0px;--hero-height:100vh;padding:var(--frame)} @supports(height:100svh){main{--hero-height:100svh}} .hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(var(--hero-height) - var(--frame) * 2);display:flex;flex-direction:column;justify-content:space-between;color:var(--image-ink);color-scheme:inherit;background:var(--image-base)}
@@ -257,16 +285,8 @@ html[data-page-moving]{scroll-snap-type:none}
   .hero,.section{scroll-snap-align:start}
   .hero{scroll-margin-block-start:var(--frame)}
 }
-/* Invert the brand greens for pointer hover without adding a second outline. */
-:root{
-  --interaction-green-dark:#263628;
-  --interaction-green-light:#dcecc3;
-  --inverse-surface:var(--interaction-green-light);
-  --inverse-ink:var(--interaction-green-dark);
-  --press-time:140ms;
-  --press-ease:cubic-bezier(.2,.65,.3,1);
-}
-:root[data-theme=light]{--inverse-surface:var(--interaction-green-dark);--inverse-ink:var(--interaction-green-light)}
+/* Use the theme's inverse colors without adding a second outline. */
+:root{--press-time:140ms;--press-ease:cubic-bezier(.2,.65,.3,1)}
 .controls .glass[aria-expanded=true]{
   background:var(--inverse-surface);color:var(--inverse-ink);border-color:var(--inverse-surface);
 }

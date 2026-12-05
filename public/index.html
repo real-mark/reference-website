@@ -132,7 +132,8 @@ footer{padding:22px;text-align:center;border-top:1px solid var(--line)}@media(ma
   #patterns>h2,#reviews>h2{min-block-size:48px;display:flex;align-items:center}
   #patterns>p,#reviews>p{font-size:.86rem;margin-block:4px 8px}
   .rail-heading #count{font-size:.8rem}
-  .filters{flex-wrap:nowrap;gap:4px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;margin:0 0 8px;padding-inline:4px;padding-block:2px}
+  .filters{flex-wrap:nowrap;gap:4px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;margin:0 0 8px;padding-inline:4px;padding-block:2px}
+  .filters::-webkit-scrollbar{display:none}
   .filters button:focus-visible{outline-offset:-2px}
 }
  .hero-lead{max-width:39rem;margin-block-start:8px}.lead-options{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-block-start:5px}

@@ -204,7 +204,7 @@ footer{padding:22px;text-align:center;border-top:1px solid var(--line)}@media(ma
 <span class="switch-phone" data-text="phoneChoice" aria-hidden="true">Phone</span><span class="switch-track" aria-hidden="true"></span><span class="switch-email" data-text="emailChoice" aria-hidden="true">Email</span></label>
 <label class="lead-consent"><input id="lead-consent" type="checkbox" autocomplete="off" required><span id="lead-consent-label">WhatsApp me</span></label></div>
 <p class="lead-error" id="consent-error" role="alert"></p>
-<div id="lead-note" class="cf-turnstile" data-sitekey="0x4AAAAAAGgr4mE84MAukBw1" data-action="contact" data-size="flexible" data-callback="leadCheckReady" data-error-callback="leadCheckError"></div><p id="lead-feedback" role="status"></p>
+<div id="lead-note" class="cf-turnstile" data-sitekey="0x4AAAAAAGgr4mE84MAukBw1" data-action="contact" data-size="flexible" data-execution="execute" data-appearance="interaction-only" data-callback="leadCheckReady" data-error-callback="leadCheckError" data-timeout-callback="leadCheckError"></div><p id="lead-feedback" role="status"></p>
 <div id="lead-result" hidden><p role="status" id="lead-status"></p><a href="REFERENCE.md" download data-text="leadDownload">Download checklist</a></div>
 </form></div><a class="browse-link" href="#patterns" data-label="browse" aria-label="Browse patterns"><span data-text="browseShort">Browse</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m-5-5 5 5 5-5"/></svg></a></div>
 </section>
@@ -509,17 +509,23 @@ consent.addEventListener('change',()=>clearLeadError(consent,consentError));
 lead.noValidate=true;
 lead.querySelector('button').disabled=false;
 let lastSubmission;
-window.leadCheckReady=()=>{
-  const feedback=get('lead-feedback');
-  if(feedback.dataset.check){
-    delete feedback.dataset.check;
-    feedback.textContent='Spam check passed. Tap the arrow to send.';
+let pendingCheck;
+let verifiedToken;
+window.leadCheckReady=token=>{
+  const request=pendingCheck;
+  pendingCheck=undefined;
+  verifiedToken=token;
+  get('lead-note').hidden=true;
+  if(request?.value===contact.value&&request.type===contact.type&&consent.checked){
+    lead.requestSubmit();
+  }else{
+    get('lead-feedback').textContent='Spam check passed. Tap the arrow to send.';
   }
 };
 window.leadCheckError=()=>{
-  const feedback=get('lead-feedback');
-  feedback.dataset.check='failed';
-  feedback.textContent='Spam check could not load. Reload the page and try again.';
+  pendingCheck=undefined;
+  get('lead-note').hidden=true;
+  get('lead-feedback').textContent='Spam check could not finish. Tap the arrow to retry.';
 };
 lead.addEventListener('submit',async event=>{
   event.preventDefault();
@@ -537,15 +543,21 @@ lead.addEventListener('submit',async event=>{
   if(!consent.checked){showLeadError('consentRequired',consent,consentError);return}
   const feedback=get('lead-feedback');
   const submit=lead.querySelector('[type="submit"]');
-  const token=new FormData(lead).get('cf-turnstile-response');
+  const token=verifiedToken;
   if(!token){
-    if(feedback.dataset.check!=='failed'){
-      feedback.dataset.check='waiting';
-      feedback.textContent='Complete the spam check below the form, then tap the arrow.';
+    if(pendingCheck)return;
+    pendingCheck={value:contact.value,type:contact.type};
+    feedback.textContent='Checking for spam…';
+    get('lead-note').hidden=false;
+    try{
+      window.turnstile.reset('#lead-note');
+      window.turnstile.execute('#lead-note');
+    }catch{
+      window.leadCheckError();
     }
     return;
   }
-  delete feedback.dataset.check;
+  verifiedToken=undefined;
   const channel=phone?'whatsapp':'email';
   const value=contact.value.trim();
   if(lastSubmission?.channel!==channel||lastSubmission?.contact!==value){
@@ -569,7 +581,6 @@ lead.addEventListener('submit',async event=>{
   }catch{
     feedback.textContent='Could not send. Please try again.';
   }finally{
-    window.turnstile?.reset();
     submit.disabled=false;
   }
 });

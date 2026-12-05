@@ -74,18 +74,28 @@ export default {
       return reply(422, { error: "invalid_submission" });
     }
 
+    if (!env.TURNSTILE_SECRET) {
+      console.error("Turnstile secret is missing");
+      return reply(503, { error: "verification_unavailable" });
+    }
+
+    let stage = "verification";
     try {
       const verification = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
         method: "POST",
         body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token }),
         signal: AbortSignal.timeout(5000),
       });
-      if (!verification.ok) return reply(503, { error: "try_again" });
+      if (!verification.ok) {
+        console.error("Turnstile Siteverify HTTP status", verification.status);
+        return reply(503, { error: "verification_unavailable" });
+      }
       const check = await verification.json();
       if (!check.success || check.hostname !== new URL(env.SITE_ORIGIN).hostname || check.action !== "contact") {
         return reply(403, { error: "spam_check_failed" });
       }
 
+      stage = "storage";
       const createdAt = new Date().toISOString();
       const result = await env.DB.prepare(
         "INSERT INTO leads (id, channel, contact, consent_version, created_at, notification) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING",
@@ -98,9 +108,9 @@ export default {
       }
       if (env.LEAD_EMAIL) ctx.waitUntil(notify(env, { id, channel, contact: normalized, createdAt }));
       return reply(201, { ok: true, id });
-    } catch {
-      console.error("Contact submission could not be confirmed", id);
-      return reply(503, { error: "try_again" });
+    } catch (error) {
+      console.error("Contact submission could not be confirmed", stage, error.name, id);
+      return reply(503, { error: stage === "verification" ? "verification_unavailable" : "storage_unavailable" });
     }
   },
 };

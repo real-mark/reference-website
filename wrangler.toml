@@ -16,3 +16,7 @@ CONSENT_VERSION = "contact-v1"
 binding = "DB"
 database_name = "website-leads"
 database_id = "482e8aa9-2c60-4239-8530-4167b73e3f08"
+
+[[send_email]]
+name = "LEAD_EMAIL"
+allowed_sender_addresses = ["leads@yobundle.com"]

@@ -103,7 +103,7 @@ footer{padding:22px;text-align:center;border-top:1px solid var(--line)}@media(ma
   #patterns,#reviews{position:relative}
   #patterns>h2,#reviews>h2{min-block-size:48px;display:flex;align-items:center}
   #patterns>p,#reviews>p{font-size:.86rem;margin-block:4px 8px}
-  .rail-heading #count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .rail-heading #count{font-size:.8rem}
   .filters{flex-wrap:nowrap;gap:4px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;margin:0 0 8px;padding-inline:4px;padding-block:2px}
   .filters button{flex:none;display:inline-flex;align-items:center;justify-content:center;min-inline-size:44px;min-block-size:44px;padding:0;border:0;background:transparent;font-size:.8rem;white-space:nowrap}
   .filters button[aria-pressed=true]{background:transparent;color:var(--fg)}
@@ -197,8 +197,10 @@ html[data-page-moving]{scroll-snap-type:none}
 .collection-search input{width:100%;min-width:0;min-height:48px;border:0;background:transparent;color:var(--fg);font:inherit;outline:none}
 .collection-search input::placeholder{color:var(--mute)}
 .collection-search input:focus-visible{outline:none}
-#pattern-search-feedback{margin-block:0 6px;color:var(--mute);font-size:.87rem}
-#pattern-search-feedback:empty{margin:0}
+#pattern-search-feedback{margin:0;min-inline-size:0;color:var(--mute);font-size:.8rem}
+.rail-heading{justify-content:flex-start;min-block-size:1.5rem}
+.rail-heading #count{flex:none}
+.rail-scrubber[data-inactive]{visibility:hidden}
 :root[data-theme=light] .hero::after{
   background:linear-gradient(0deg,var(--day-hero-bottom),transparent 66%),linear-gradient(90deg,var(--day-hero-start),transparent 72%);
 }
@@ -333,8 +335,7 @@ html[data-page-moving]{scroll-snap-type:none}
 <div class="filters" role="group" data-label="patterns" aria-label="Design patterns">
 <button data-filter="all" aria-pressed="true"><span data-text="all">All</span></button><button data-filter="navigation" aria-pressed="false"><span data-text="navigation">Navigation</span></button><button data-filter="accessibility" aria-pressed="false"><span data-text="accessibility">Accessibility</span></button><button data-filter="commerce" aria-pressed="false"><span data-text="commerce">Commerce</span></button><button data-filter="appearance" aria-pressed="false"><span data-text="appearance">Appearance</span></button><button data-filter="hospitality" aria-pressed="false"><span data-text="hospitality">Hospitality</span></button></div>
 </div>
-<p id="pattern-search-feedback" role="status"></p>
-<div class="rail-heading"><p id="count" role="status"></p></div><div class="card-rail" id="pattern-rail" role="region" tabindex="0" data-label="patterns" aria-label="Design patterns"><article class="pattern-card" lang="en" dir="ltr" id="pattern-language" data-topic="navigation"><p class="kicker">core / navigation</p><h3>Visible language switching</h3><p>Keep frequent tools in a persistent shortcut rail and secondary links in an expandable menu.</p><button type="button" data-pattern-detail aria-haspopup="dialog">Acceptance and evidence &rarr;</button><template><p>Keep frequent tools in a persistent shortcut rail and secondary links in an expandable menu. When offering multiple languages, expose a visibly labeled language control in the primary interface so visitors can find it before opening secondary navigation. Show languages by their own names. If using an animated underline, expose an equivalent keyboard-focus cue.</p><p>Given a visitor cannot read the current interface language, when they view the opening page, then they can find the language control without opening a secondary menu and identify a supported language by its own name.</p><p>user-demonstrated · <a href="https://sim.oura.com/fr/">Original reference</a></p><code>reference-oura-transport-persistent-sidebar-and-menu</code></template></article>
+<div class="rail-heading"><p id="count" role="status"></p><p id="pattern-search-feedback" role="status"></p></div><div class="card-rail" id="pattern-rail" role="region" tabindex="0" data-label="patterns" aria-label="Design patterns"><article class="pattern-card" lang="en" dir="ltr" id="pattern-language" data-topic="navigation"><p class="kicker">core / navigation</p><h3>Visible language switching</h3><p>Keep frequent tools in a persistent shortcut rail and secondary links in an expandable menu.</p><button type="button" data-pattern-detail aria-haspopup="dialog">Acceptance and evidence &rarr;</button><template><p>Keep frequent tools in a persistent shortcut rail and secondary links in an expandable menu. When offering multiple languages, expose a visibly labeled language control in the primary interface so visitors can find it before opening secondary navigation. Show languages by their own names. If using an animated underline, expose an equivalent keyboard-focus cue.</p><p>Given a visitor cannot read the current interface language, when they view the opening page, then they can find the language control without opening a secondary menu and identify a supported language by its own name.</p><p>user-demonstrated · <a href="https://sim.oura.com/fr/">Original reference</a></p><code>reference-oura-transport-persistent-sidebar-and-menu</code></template></article>
 <article class="pattern-card" lang="en" dir="ltr" id="pattern-drawer" data-topic="navigation"><p class="kicker">optional / navigation</p><h3>Two-level navigation drawer</h3><p>Use a compact category index with one level of detail per view.</p><button type="button" data-pattern-detail aria-haspopup="dialog">Acceptance and evidence &rarr;</button><template><p>Use a compact category index with one level of detail per view. Keep back and close distinct. Label the next step as an assessment when eligibility is required.</p><p>Open the drawer, enter a category, go back and close it with keyboard and touch. Verify focus recovery and that the page behind the open drawer cannot receive focus.</p><p>user-demonstrated · <a href="https://www.hims.com/">Original reference</a></p><code>reference-hims-nested-right-navigation-drawer</code></template></article>
 <article class="pattern-card" lang="en" dir="ltr" id="pattern-mega" data-topic="navigation"><p class="kicker">optional / navigation</p><h3>Visual category navigation</h3><p>Use a detached panel sized to its content.</p><button type="button" data-pattern-detail aria-haspopup="dialog">Acceptance and evidence &rarr;</button><template><p>Use a detached panel sized to its content. Pair original product tiles with labeled category links. Keep a stable path between the trigger and panel.</p><p>Open sparse and dense departments. Check that pointer, keyboard and touch can reach either route. Check that secondary items remain readable and Escape restores focus.</p><p>user-demonstrated · <a href="https://nothing.tech/">Original reference</a></p><code>reference-nothing-detached-product-mega-menu</code></template></article>
 <article class="pattern-card" lang="en" dir="ltr" id="pattern-settings" data-topic="accessibility"><p class="kicker">optional / accessibility</p><h3>Theme and motion preferences</h3><p>Consider one visible Settings button during design.</p><button type="button" data-pattern-detail aria-haspopup="dialog">Acceptance and evidence &rarr;</button><template><p>Consider one visible Settings button during design. When applicable, offer theme, language and motion in a compact dialog. Respect the device&#x27;s reduced-motion preference on first visit. Remember explicit choices. Keep language switching easy to find on multilingual sites.</p><p>Open Settings by keyboard. Check the named close button and Escape. Restore focus to Settings. Reload and verify saved preferences. Verify reduced motion on first visit when the system requests it.</p><p>user-demonstrated · <a href="https://www.dyson.com/en">Original reference</a></p><code>reference-dyson-visible-site-settings-dialog</code></template></article>
@@ -456,7 +457,7 @@ function translatePatterns(locale){
     card.querySelector('h3').textContent=text[0];
     card.querySelector('p:not(.kicker)').textContent=text[1];
     card.querySelector('.kicker').textContent=labels[status==='core'?'patternCore':'patternOptional']+' / '+labels[card.dataset.topic];
-    card.querySelector('[data-pattern-detail]').textContent=labels.evidenceAction+' ?';
+    card.querySelector('[data-pattern-detail]').textContent=labels.evidenceAction+' '+String.fromCodePoint(8594);
   }
 }
 const locales=[...document.querySelectorAll('[data-locale]')];
@@ -524,6 +525,7 @@ function setLanguage(value){
     }
   }
   translatePatterns(value);
+  for(const rail of document.querySelectorAll('.card-rail'))reserveRailHeight(rail);
   if(patternSearch.value)filterPatterns();
   refreshLeadFeedback();
   updateCount();
@@ -745,10 +747,22 @@ function railStops(rail){
   });
   return [...new Set(stops)];
 }
+function reserveRailHeight(rail){
+  const previousScroll=rail.scrollLeft;
+  const hidden=[...rail.querySelectorAll('article[hidden]')];
+  rail.style.minBlockSize='';
+  for(const card of hidden)card.hidden=false;
+  const height=rail.getBoundingClientRect().height;
+  for(const card of hidden)card.hidden=true;
+  rail.style.minBlockSize=height+'px';
+  rail.scrollLeft=previousScroll;
+}
 function railState(rail){
   const guide=guides.get(rail.id);
   const stops=railStops(rail);
-  guide.parentElement.hidden=stops.length<2;
+  guide.parentElement.hidden=false;
+  guide.parentElement.toggleAttribute('data-inactive',stops.length<2);
+  guide.disabled=stops.length<2;
   guide.max=Math.max(0,stops.length-1);
   if(stops.length){
     guide.value=stops.reduce((best,stop,index)=>
@@ -757,7 +771,16 @@ function railState(rail){
 }
 for(const rail of document.querySelectorAll('.card-rail')){
   rail.addEventListener('scroll',()=>railState(rail),{passive:true});
-  if('ResizeObserver' in window)new ResizeObserver(()=>railState(rail)).observe(rail);
+  if('ResizeObserver' in window){
+    let width;
+    new ResizeObserver(()=>{
+      if(width!==rail.clientWidth){
+        width=rail.clientWidth;
+        reserveRailHeight(rail);
+      }
+      railState(rail);
+    }).observe(rail);
+  }
   railState(rail);
 }
 for(const filter of document.querySelectorAll('[data-review-filter]'))filter.addEventListener('click',()=>{

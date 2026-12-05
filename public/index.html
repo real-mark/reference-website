@@ -262,35 +262,34 @@ html[data-page-moving]{scroll-snap-type:none}
   .hero,.section{scroll-snap-align:start}
   .hero{scroll-margin-block-start:var(--frame)}
 }
-/* Shared pointer feedback. Keyboard focus stays visible in every motion mode. */
-:root{
-  --hover-time:180ms;
-  --hover-ease:cubic-bezier(.2,.65,.3,1);
-  --hover-edge:color-mix(in srgb,var(--focus) 50%,transparent);
-  --hover-wash:color-mix(in srgb,var(--accent) 11%,transparent);
-  --hover-halo:color-mix(in srgb,var(--focus) 16%,transparent);
+/* Invert theme colors for pointer hover without adding a second outline. */
+:root{--inverse-surface:var(--fg);--inverse-ink:var(--bg)}
+.hero .glass{--inverse-surface:var(--image-ink);--inverse-ink:var(--image-base)}
+.lead-action{--inverse-surface:var(--accent-ink);--inverse-ink:var(--accent)}
+.controls .glass[aria-expanded=true]{
+  background:var(--inverse-surface);color:var(--inverse-ink);border-color:var(--inverse-surface);
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  html:not([data-motion=reduced]) :where(button:not(:disabled),.footer-links a span,.theme-options label>span,.lead-field,.collection-search){
-    transition:box-shadow var(--hover-time) var(--hover-ease),background-color var(--hover-time) var(--hover-ease),border-color var(--hover-time) var(--hover-ease);
+  html:not([data-motion=reduced]) :is(
+    button:not(:disabled,.filters button):hover,
+    .filters button:hover span,
+    .footer-links a:hover span,
+    .theme-options label:hover>span
+  ){
+    background:var(--inverse-surface);color:var(--inverse-ink);border-color:var(--inverse-surface);
   }
-  html:not([data-motion=reduced]) :where(button:not(:disabled):hover,.footer-links a:hover span,.theme-options label:hover>span,.lead-field:hover,.collection-search:hover){
-    box-shadow:inset 0 0 0 1px var(--hover-edge),inset 0 0 0 100px var(--hover-wash),0 0 0 2px var(--hover-halo);
-  }
-  html:not([data-motion=reduced]) :where(.brand:hover,.browse-link:hover,.drawer a:hover,#drawer nav a:hover,#pattern-detail-body a:hover,#lead-result a:hover){
-    text-decoration:underline;
-    text-underline-offset:.24em;
-    text-decoration-color:var(--focus);
+  html:not([data-motion=reduced]) :where(.brand:hover,.browse-link:hover,#drawer nav a:hover,#pattern-detail-body a:hover,#lead-result a:hover){
+    text-decoration:underline;text-underline-offset:.24em;
   }
   html:not([data-motion=reduced]) :where(.contact-switch:hover .switch-track,.lead-consent:hover input){
-    box-shadow:0 0 0 3px var(--hover-halo);
+    outline:1px solid var(--inverse-surface);outline-offset:2px;
   }
-  html:not([data-motion=reduced]) .lead-action svg{transition:translate var(--hover-time) var(--hover-ease)}
-  html:not([data-motion=reduced]) .lead-action:hover svg{translate:3px 0}
-  html[dir=rtl]:not([data-motion=reduced]) .lead-action:hover svg{translate:-3px 0}
-  html:not([data-motion=reduced]) .browse-link:hover svg{transform:translateY(3px)}
-  html:not([data-motion=reduced]) .rail-scrubber input:hover::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--hover-halo)}
-  html:not([data-motion=reduced]) .rail-scrubber input:hover::-moz-range-thumb{box-shadow:0 0 0 3px var(--hover-halo)}
+  html:not([data-motion=reduced]) .rail-scrubber input:hover::-webkit-slider-thumb{
+    background:var(--inverse-surface);border-color:var(--inverse-surface);
+  }
+  html:not([data-motion=reduced]) .rail-scrubber input:hover::-moz-range-thumb{
+    background:var(--inverse-surface);border-color:var(--inverse-surface);
+  }
 }
 </style><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer onerror="leadCheckError()"></script></head>
 <body><main id="top">

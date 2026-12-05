@@ -166,12 +166,19 @@ footer{padding:22px;text-align:center;border-top:1px solid var(--line)}@media(ma
   justify-content:center;
 }
 @media(max-width:699px),(max-width:950px) and (max-height:550px) and (pointer:coarse){
+  /* Section height and the browser's snapport use the same visible viewport. */
+  @supports(height:100dvh){main{--hero-height:100dvh}}
   html{scroll-snap-type:block mandatory;scroll-padding-block-end:0}
+  body{padding-block-end:0}
   .hero,.section{scroll-snap-align:start;scroll-snap-stop:always}
   .hero{overflow:clip}
   .section{padding-block-end:calc(var(--thumb-rail) + clamp(16px,4svh,40px))}
-  footer{scroll-snap-align:end;scroll-margin-block-end:var(--thumb-rail)}
-  html:has(.hero-lead input:focus),html:has(dialog[open]),html[data-motion=reduced]{scroll-snap-type:none}
+  .section footer{margin-block-start:12px;padding:8px 0 0;font-size:.8rem}
+  html:has(#lead-contact:focus),html:has(dialog[open]),html[data-motion=reduced]{scroll-snap-type:none}
+}
+@media(max-width:699px) and (max-height:560px),(max-width:950px) and (max-height:550px) and (pointer:coarse){
+  html{scroll-snap-type:block proximity}
+  .hero,.section{scroll-snap-stop:normal}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
 
@@ -238,8 +245,8 @@ footer{padding:22px;text-align:center;border-top:1px solid var(--line)}@media(ma
 <article class="review-card" data-review="people"><p class="kicker" data-text="people">People you may know</p><h3 data-text="creatorTitle">Creator or public figure</h3><p data-text="creatorNote">Space for a confirmed quote and any partnership disclosure.</p></article>
 <article class="review-card" data-review="guests"><p class="kicker" data-text="guests">All the love</p><h3 data-text="guestTitle">Guest review</h3><p data-text="guestNote">Space for approved feedback from a customer who used the service.</p></article>
 <article class="review-card" data-review="companies"><p class="kicker" data-text="companies">From companies</p><h3 data-text="companyTitle">Business partner</h3><p data-text="companyNote">Space for a verified recommendation and permission to name the organization.</p></article>
-</div><div class="rail-tools"><button type="button" data-rail="review-rail" data-step="-1" data-label="previous" aria-label="Previous"><span class="direction" aria-hidden="true">&larr;</span></button><button type="button" data-rail="review-rail" data-step="1" data-label="next" aria-label="Next"><span class="direction" aria-hidden="true">&rarr;</span></button></div><div class="rail-scrubber" hidden><input type="range" min="0" max="100" value="0" step="1" data-scroll-guide="review-rail" aria-controls="review-rail" data-label="reviewPosition" aria-label="Review scroll position"></div></section></main>
-<footer>&copy; <span id="copyright-year"></span> <span data-text="brand">Website reference</span></footer>
+</div><div class="rail-tools"><button type="button" data-rail="review-rail" data-step="-1" data-label="previous" aria-label="Previous"><span class="direction" aria-hidden="true">&larr;</span></button><button type="button" data-rail="review-rail" data-step="1" data-label="next" aria-label="Next"><span class="direction" aria-hidden="true">&rarr;</span></button></div><div class="rail-scrubber" hidden><input type="range" min="0" max="100" value="0" step="1" data-scroll-guide="review-rail" aria-controls="review-rail" data-label="reviewPosition" aria-label="Review scroll position"></div>
+<footer>&copy; <span id="copyright-year"></span> <span data-text="brand">Website reference</span></footer></section></main>
 <dialog id="drawer" aria-labelledby="drawer-title"><div class="dialog-head"><h2 id="drawer-title" data-text="menu">Menu</h2><form method="dialog"><button data-label="close" aria-label="Close">×</button></form></div><nav data-label="menu" aria-label="Menu"><a href="#patterns" data-text="patterns">Design patterns</a><a href="#reviews" data-text="reviews">Reviews</a></nav></dialog>
 <dialog id="pattern-detail" lang="en" aria-labelledby="pattern-detail-title"><div class="dialog-head"><h2 id="pattern-detail-title" dir="ltr"></h2><form method="dialog"><button aria-label="Close">&times;</button></form></div><div id="pattern-detail-body" dir="ltr"></div></dialog>
 <script>

@@ -1,0 +1,106 @@
+const reply = (status, body) => Response.json(body, {
+  status,
+  headers: { "Cache-Control": "no-store" },
+});
+
+async function readForm(request) {
+  const reader = request.body?.getReader();
+  if (!reader) throw new Error("empty body");
+  let size = 0;
+  let body = "";
+  const decoder = new TextDecoder();
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) return JSON.parse(body + decoder.decode());
+    size += value.byteLength;
+    if (size > 4096) {
+      await reader.cancel();
+      throw new Error("body too large");
+    }
+    body += decoder.decode(value, { stream: true });
+  }
+}
+
+async function notify(env, lead) {
+  try {
+    const result = await env.LEAD_EMAIL.send({
+      from: env.LEAD_FROM,
+      to: env.LEAD_TO,
+      subject: "New website lead",
+      text: [
+        `Lead ID: ${lead.id}`,
+        `Received: ${lead.createdAt}`,
+        `Contact via ${lead.channel}: ${lead.contact}`,
+        `Contact consent recorded: ${env.CONSENT_VERSION}`,
+      ].join("\n"),
+    });
+    await env.DB.prepare("UPDATE leads SET notification = 'accepted', email_message_id = ? WHERE id = ?")
+      .bind(result.messageId, lead.id).run();
+  } catch {
+    // Pending records remain visible in D1 if email or the status update fails.
+    console.error("Lead notification could not be confirmed", lead.id);
+  }
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    if (new URL(request.url).pathname !== "/api/contact") return reply(404, { error: "not_found" });
+    if (request.method !== "POST") return reply(405, { error: "method_not_allowed" });
+    if (request.headers.get("Origin") !== env.SITE_ORIGIN) return reply(403, { error: "invalid_origin" });
+    if (request.headers.get("Content-Type")?.split(";")[0].trim() !== "application/json") {
+      return reply(415, { error: "expected_json" });
+    }
+
+    let form;
+    try {
+      form = await readForm(request);
+    } catch {
+      return reply(400, { error: "invalid_body" });
+    }
+
+    const { id, channel, contact, consent, consentVersion, token } = form ?? {};
+    if (consent !== true) return reply(422, { error: "consent_required" });
+    if (!env.CONSENT_VERSION || consentVersion !== env.CONSENT_VERSION) {
+      return reply(409, { error: "consent_copy_changed" });
+    }
+    const value = typeof contact === "string" ? contact.trim() : "";
+    const normalized = channel === "whatsapp" ? value.replace(/[ ().-]/g, "") : value;
+    const validContact = channel === "whatsapp"
+      ? /^\+[1-9]\d{6,14}$/.test(normalized)
+      : channel === "email" && normalized.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized);
+    if (!validContact) return reply(422, { error: "invalid_contact" });
+    if (typeof id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id)
+      || typeof token !== "string" || !token || token.length > 2048) {
+      return reply(422, { error: "invalid_submission" });
+    }
+
+    try {
+      const verification = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token }),
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!verification.ok) return reply(503, { error: "try_again" });
+      const check = await verification.json();
+      if (!check.success || check.hostname !== new URL(env.SITE_ORIGIN).hostname || check.action !== "contact") {
+        return reply(403, { error: "spam_check_failed" });
+      }
+
+      const createdAt = new Date().toISOString();
+      const result = await env.DB.prepare(
+        "INSERT INTO leads (id, channel, contact, consent_version, created_at, notification) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING",
+      ).bind(id, channel, normalized, consentVersion, createdAt, env.LEAD_EMAIL ? "pending" : "disabled").run();
+      if (result.meta.changes === 0) {
+        const previous = await env.DB.prepare("SELECT channel, contact, consent_version FROM leads WHERE id = ?").bind(id).first();
+        return previous?.channel === channel && previous.contact === normalized && previous.consent_version === consentVersion
+          ? reply(200, { ok: true, id })
+          : reply(409, { error: "submission_id_conflict" });
+      }
+      if (env.LEAD_EMAIL) ctx.waitUntil(notify(env, { id, channel, contact: normalized, createdAt }));
+      return reply(201, { ok: true, id });
+    } catch {
+      console.error("Contact submission could not be confirmed", id);
+      return reply(503, { error: "try_again" });
+    }
+  },
+};
